@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eclipse: del código al programa</title>
+  <meta name="description" content="Proyecto de clase sobre Eclipse: qué es un IDE, cómo se recorre un programa, la interfaz, los menús, un reto y la resolución de errores.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0e22'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%238b5cf6' stroke-width='5'/%3E%3Cpath d='M8 30a26 26 0 0 1 48-14' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 9h8v5a4 4 0 0 1-8 0z"/><path d="M9 5a3 3 0 0 1 6 0"/><path d="M12 5v4"/><path d="M6 9h2"/><path d="M16 9h2"/><path d="M6 13h2"/><path d="M16 13h2"/><path d="m7 17-2 2"/><path d="m17 17 2 2"/><path d="m7 7-2-2"/><path d="m17 7 2-2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 2v4"/><path d="M15 2v4"/><path d="M9 18v4"/><path d="M15 18v4"/><path d="M2 9h4"/><path d="M2 15h4"/><path d="M18 9h4"/><path d="M18 15h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Eclipse: del código al programa — Inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Eclipse<span> · paso a paso</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#que-es">Qué es</a>
+        <a href="#recorrido">Recorrido</a>
+        <a href="#interfaz">Interfaz</a>
+        <a href="#menus">Menús</a>
+        <a href="#reto">Reto</a>
+        <a href="#errores">Errores</a>
+        <a href="#clase">En clase</a>
+        <a href="#valoracion">Valoración</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--light"><span class="dot"></span> Proyecto de clase · Entornos de desarrollo</p>
+          <h1>Eclipse: <span class="grad">del código al programa</span></h1>
+          <p class="lead">Descubre cómo Eclipse ayuda a crear, corregir y ejecutar programas.</p>
+          <div class="authors">
+            <p class="authors-label">Creado por</p>
+            <div class="author-row">
+              <div class="author">
+                <span class="avatar">FJ</span>
+                <span>Francisco Jesús<br><strong>García Ocaña</strong></span>
+              </div>
+              <div class="author">
+                <span class="avatar avatar--cyan">DA</span>
+                <span>Daniel<br><strong>Arroyo Camarena</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#recorrido">Empezar el recorrido <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-ghost" href="#interfaz">Conocer la interfaz</a>
+          </div>
+          <ul class="hero-facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> IDE completo</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Gratuito y de código abierto</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Java y otros lenguajes</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orb-wrap">
+            <svg class="hero-orb" viewBox="0 0 420 420">
+              <defs>
+                <radialGradient id="orbGlow">
+                  <stop offset="0" stop-color="#6d5efc" stop-opacity=".55"/>
+                  <stop offset=".62" stop-color="#6d5efc" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#6d5efc" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="orbRing" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#22d3ee"/>
+                  <stop offset=".5" stop-color="#8b5cf6"/>
+                  <stop offset="1" stop-color="#5b4bdb"/>
+                </linearGradient>
+              </defs>
+              <circle cx="210" cy="210" r="200" fill="url(#orbGlow)"/>
+              <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(139,92,246,.22)" stroke-width="1" stroke-dasharray="3 9"/>
+              <circle cx="210" cy="210" r="128" fill="#05070f"/>
+              <circle cx="210" cy="210" r="128" fill="none" stroke="url(#orbRing)" stroke-width="2" opacity=".9"/>
+              <path d="M 84 196 A 128 128 0 0 1 336 196" fill="none" stroke="url(#orbRing)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="84" cy="92" r="2" fill="#22d3ee" opacity=".75"/>
+              <circle cx="350" cy="120" r="1.6" fill="#a78bfa"/>
+              <circle cx="330" cy="322" r="2.2" fill="#22d3ee" opacity=".5"/>
+              <circle cx="100" cy="312" r="1.4" fill="#fff" opacity=".5"/>
+              <circle cx="296" cy="74" r="1.4" fill="#fff" opacity=".4"/>
+            </svg>
+          </div>
+
+          <div class="float-card code-card">
+            <div class="fc-head"><span class="win-dots"><i></i><i></i><i></i></span><span>HolaMundo.java</span></div>
+            <pre class="fc-code"><code><span class="tok-kw">public class</span> <span class="tok-type">HolaMundo</span> {
+  <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
+    System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hola, mundo"</span>);
+  }
+}</code></pre>
+          </div>
+
+          <div class="float-card console-card">
+            <div class="fc-head"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Console</span><span class="fc-status">●</span></div>
+            <p class="fc-line"><span class="prompt">›</span> Hola, mundo</p>
+            <p class="fc-meta">Terminated · exit code 0</p>
+          </div>
+
+          <div class="float-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 0 errores</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="que-es">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">01 · Fundamentos</p>
+          <h2>¿Qué es Eclipse?</h2>
+          <p class="section-lead">Mucho más que un editor de texto: un entorno pensado para acompañarte desde la primera línea hasta el programa en marcha.</p>
+        </header>
+
+        <div class="definition-grid">
+          <article class="definition-card reveal">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <h3>Un taller completo para programar</h3>
+            <p class="definition-text"><strong>Eclipse</strong> es un <strong>IDE de código abierto</strong>: una aplicación gratuita y multiplataforma que reúne las herramientas necesarias para crear software. Se hizo famoso con <strong>Java</strong>, pero también admite otros lenguajes mediante plugins.</p>
+            <ul class="check-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                <span><strong>Gratuito y de código abierto.</strong> Cualquiera puede usarlo, estudiarlo y ampliarlo.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                <span><strong>Multiplataforma.</strong> Funciona en Windows, macOS y Linux.</span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                <span><strong>Ampliable.</strong> Los plugins añaden lenguajes, herramientas y funciones nuevas.</span>
+              </li>
+            </ul>
+            <div class="definition-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              <p><strong>¿Sabías que…?</strong> Eclipse nació en 2001 y hoy lo mantiene la Eclipse Foundation, una comunidad abierta de empresas y desarrolladores.</p>
+            </div>
+          </article>
+
+          <aside class="ide-card reveal">
+            <p class="ide-kicker">Las siglas</p>
+            <div class="ide-acronym" aria-label="IDE: Entorno de Desarrollo Integrado">
+              <span>I</span><span>D</span><span>E</span>
+            </div>
+            <h3>Entorno de Desarrollo Integrado</h3>
+            <p>Un solo programa que reúne todo lo que necesitas para programar:</p>
+            <div class="ide-parts">
+              <div class="ide-part"><span class="part-dot"></span><div><strong>Editor de código</strong><span>Escribir y colorear el código</span></div></div>
+              <div class="ide-part"><span class="part-dot"></span><div><strong>Compilador</strong><span>Convertir el código en un programa</span></div></div>
+              <div class="ide-part"><span class="part-dot"></span><div><strong>Depurador</strong><span>Parar y revisar el programa paso a paso</span></div></div>
+              <div class="ide-part"><span class="part-dot"></span><div><strong>Consola</strong><span>Ver los resultados y los mensajes</span></div></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="compare reveal">
+          <div class="compare-card compare-card--bad">
+            <div class="compare-head">
+              <span class="compare-icon"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <h3>Programar sin IDE</h3>
+            </div>
+            <ul class="compare-list">
+              <li>Escribes en un editor básico y compilas a mano en la terminal.</li>
+              <li>Los errores aparecen al lanzar el comando, no mientras escribes.</li>
+              <li>Saltas entre varias ventanas y herramientas.</li>
+              <li>Organizar archivos y dependencias depende de ti.</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-card--good">
+            <div class="compare-head">
+              <span class="compare-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <h3>Programar con Eclipse</h3>
+            </div>
+            <ul class="compare-list">
+              <li>Editor, compilador, consola y depurador en la misma ventana.</li>
+              <li>Los errores se subrayan al momento y se listan en Problems.</li>
+              <li>Autocompletado, plantillas y correcciones rápidas.</li>
+              <li>Proyectos, paquetes y bibliotecas bien organizados.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section journey" id="recorrido">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">02 · El recorrido</p>
+          <h2>El viaje de un programa</h2>
+          <p class="section-lead">Seis pasos desde una idea hasta el resultado en la consola. Pulsa cada etapa para ver qué ocurre.</p>
+        </header>
+
+        <div class="journey-shell reveal">
+          <div class="stepper" role="group" aria-label="Etapas del programa">
+            <button class="step-btn is-active" type="button" data-step="0" aria-pressed="true"><span class="num">01</span><span class="step-name">Proyecto</span></button>
+            <button class="step-btn" type="button" data-step="1" aria-pressed="false"><span class="num">02</span><span class="step-name">Paquete</span></button>
+            <button class="step-btn" type="button" data-step="2" aria-pressed="false"><span class="num">03</span><span class="step-name">Clase</span></button>
+            <button class="step-btn" type="button" data-step="3" aria-pressed="false"><span class="num">04</span><span class="step-name">Código</span></button>
+            <button class="step-btn" type="button" data-step="4" aria-pressed="false"><span class="num">05</span><span class="step-name">Compilación</span></button>
+            <button class="step-btn" type="button" data-step="5" aria-pressed="false"><span class="num">06</span><span class="step-name">Ejecución</span></button>
+          </div>
+
+          <div class="journey-detail" id="journey-detail" aria-live="polite">
+            <div class="jd-copy">
+              <p class="jd-kicker" id="jd-kicker">Paso 1 de 6 · El contenedor</p>
+              <h3 id="jd-title">Todo empieza con un proyecto</h3>
+              <p id="jd-text">Un proyecto reúne el código, las bibliotecas y la configuración de tu programa. Es la carpeta raíz que Eclipse utiliza para organizarlo todo.</p>
+              <div class="jd-hint">
+                <svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+                <div><strong>En Eclipse</strong><span id="jd-hint">File → New → Java Project. Ponle un nombre, elige la versión de Java y pulsa Finish.</span></div>
+              </div>
+            </div>
+            <div class="jd-visual"><pre id="jd-code"><code>MiPrimerProyecto/
+├── src/
+├── JRE System Library
+└── .settings/</code></pre></div>
+          </div>
+
+          <div class="jd-nav">
+            <button type="button" class="btn btn-ghost btn-sm" id="jd-prev" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Anterior</button>
+            <span class="jd-count" id="jd-count">1 / 6</span>
+            <button type="button" class="btn btn-primary btn-sm" id="jd-next">Siguiente <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="interfaz">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">03 · La ventana de trabajo</p>
+          <h2>Conoce la interfaz</h2>
+          <p class="section-lead">Eclipse organiza todo en zonas. Pulsa los números de la recreación (o los botones de la derecha) para descubrir qué hace cada una.</p>
+        </header>
+
+        <div class="interface-grid">
+          <div class="reveal">
+            <div class="ide-scroll">
+              <div class="ide" id="ide-mock">
+                <div class="ide-titlebar">
+                  <span class="ide-app">Eclipse IDE</span>
+                  <span class="ide-file">MiPrimerProyecto — HolaMundo.java</span>
+                  <span class="ide-win">— ▢ ×</span>
+                </div>
+                <div class="ide-menubar">
+                  <span>File</span><span>Edit</span><span>Source</span><span>Refactor</span><span>Navigate</span><span>Search</span><span>Project</span><span>Run</span><span>Window</span><span>Help</span>
+                  <svg class="icon ide-search" aria-hidden="true"><use href="#i-search"/></svg>
+                </div>
+                <div class="ide-toolbar" data-zone="toolbar">
+                  <span class="tool" title="Nuevo"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+                  <span class="tool" title="Guardar"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></span>
+                  <span class="tool-sep"></span>
+                  <span class="tool run" title="Ejecutar"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-play"/></svg></span>
+                  <span class="tool" title="Depurar"><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg></span>
+                  <span class="tool" title="Buscar"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+                  <button class="pin" type="button" data-zone-btn="toolbar" aria-label="Ver zona 4: barra de herramientas">4</button>
+                </div>
+                <div class="ide-workspace">
+                  <aside class="ide-sidebar" data-zone="explorer">
+                    <div class="ide-panel-head">Project Explorer <button class="pin" type="button" data-zone-btn="explorer" aria-label="Ver zona 1: explorador de proyectos">1</button></div>
+                    <ul class="tree">
+                      <li><svg class="icon tree-folder" aria-hidden="true"><use href="#i-folder"/></svg> MiPrimerProyecto</li>
+                      <li class="indent-1"><svg class="icon tree-folder" aria-hidden="true"><use href="#i-folder"/></svg> src</li>
+                      <li class="indent-2"><svg class="icon tree-package" aria-hidden="true"><use href="#i-package"/></svg> saludos</li>
+                      <li class="indent-3 is-selected"><svg class="icon tree-file" aria-hidden="true"><use href="#i-file"/></svg> HolaMundo.java</li>
+                      <li class="indent-1"><svg class="icon tree-lib" aria-hidden="true"><use href="#i-layers"/></svg> JRE System Library</li>
+                    </ul>
+                  </aside>
+                  <div class="ide-editor" data-zone="editor">
+                    <div class="ide-tabs">
+                      <span class="tab active">HolaMundo.java</span>
+                      <button class="pin" type="button" data-zone-btn="editor" aria-label="Ver zona 2: editor de código">2</button>
+                    </div>
+                    <div class="ide-breadcrumb">saludos › HolaMundo.java</div>
+                    <pre class="ide-code"><code><span class="ln" data-ln="1"><span class="tok-kw">package</span> saludos;</span>
+<span class="ln" data-ln="2">&nbsp;</span>
+<span class="ln" data-ln="3"><span class="tok-kw">public class</span> <span class="tok-type">HolaMundo</span> {</span>
+<span class="ln" data-ln="4">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span>
+<span class="ln" data-ln="5">        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Hola, mundo"</span>);</span>
+<span class="ln" data-ln="6">    }</span>
+<span class="ln" data-ln="7">}</span></code></pre>
+                  </div>
+                </div>
+                <div class="ide-bottom">
+                  <div class="ide-problems" data-zone="problems">
+                    <div class="ide-panel-head">Problems <span class="ok">✓ 0 errors</span><button class="pin" type="button" data-zone-btn="problems" aria-label="Ver zona 5: panel de errores">5</button></div>
+                    <p class="ide-empty">No problems have been detected in the workspace.</p>
+                  </div>
+                  <div class="ide-console" data-zone="console">
+                    <div class="ide-panel-head">Console <span class="ok">●</span><button class="pin" type="button" data-zone-btn="console" aria-label="Ver zona 3: consola">3</button></div>
+                    <pre>Hola, mundo
+<span class="muted">Terminated · exit code 0</span></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="ide-caption">Recreación de la interfaz de Eclipse · Pulsa los números para explorar cada zona.</p>
+          </div>
+
+          <aside class="zone-panel reveal">
+            <p class="zone-kicker">Zonas principales</p>
+            <div class="zone-list" role="group" aria-label="Zonas de la interfaz">
+              <button class="zone-btn" type="button" data-zone-btn="explorer" aria-pressed="false"><span class="znum">1</span> Explorador de proyectos</button>
+              <button class="zone-btn is-active" type="button" data-zone-btn="editor" aria-pressed="true"><span class="znum">2</span> Editor de código</button>
+              <button class="zone-btn" type="button" data-zone-btn="console" aria-pressed="false"><span class="znum">3</span> Consola</button>
+              <button class="zone-btn" type="button" data-zone-btn="toolbar" aria-pressed="false"><span class="znum">4</span> Barra de herramientas</button>
+              <button class="zone-btn" type="button" data-zone-btn="problems" aria-pressed="false"><span class="znum">5</span> Panel de errores</button>
+            </div>
+            <div class="zone-detail" id="zone-detail" aria-live="polite">
+              <h3 id="zone-title">Editor de código</h3>
+              <p id="zone-text">Es la zona central donde escribes el programa. Eclipse colorea la sintaxis, numera las líneas y te avisa de los errores mientras trabajas.</p>
+              <p class="zone-tip" id="zone-tip">Consejo: Ctrl + Espacio abre el autocompletado.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menus">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">04 · La barra superior</p>
+          <h2>Los menús principales</h2>
+          <p class="section-lead">Cada menú tiene una misión. Despliega las tarjetas para ver las acciones que más se usan en clase.</p>
+        </header>
+
+        <div class="menu-grid">
+          <details class="menu-card menu-file reveal">
+            <summary>
+              <span class="menu-letter">F</span>
+              <span class="menu-summary-text"><strong>File</strong><span>Crear, abrir y guardar</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Gestiona archivos, proyectos y la configuración básica del espacio de trabajo.</p>
+              <ul class="menu-actions">
+                <li><span>Nuevo proyecto o clase</span><kbd>Alt + Shift + N</kbd></li>
+                <li><span>Guardar el archivo actual</span><kbd>Ctrl + S</kbd></li>
+                <li><span>Guardar todo</span><kbd>Ctrl + Shift + S</kbd></li>
+                <li><span>Cerrar el editor</span><kbd>Ctrl + W</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-edit reveal">
+            <summary>
+              <span class="menu-letter">E</span>
+              <span class="menu-summary-text"><strong>Edit</strong><span>Modificar el código</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Las acciones clásicas de edición, además de ayudas para escribir más rápido.</p>
+              <ul class="menu-actions">
+                <li><span>Deshacer / rehacer</span><kbd>Ctrl + Z / Ctrl + Y</kbd></li>
+                <li><span>Cortar, copiar y pegar</span><kbd>Ctrl + X / C / V</kbd></li>
+                <li><span>Buscar y reemplazar</span><kbd>Ctrl + F</kbd></li>
+                <li><span>Autocompletado</span><kbd>Ctrl + Espacio</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-source reveal">
+            <summary>
+              <span class="menu-letter">S</span>
+              <span class="menu-summary-text"><strong>Source</strong><span>Organizar y generar código</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Eclipse escribe por ti las partes repetitivas y ordena las importaciones.</p>
+              <ul class="menu-actions">
+                <li><span>Organizar importaciones</span><kbd>Ctrl + Shift + O</kbd></li>
+                <li><span>Formatear el código</span><kbd>Ctrl + Shift + F</kbd></li>
+                <li><span>Generar getters y setters</span><kbd>Menú Source</kbd></li>
+                <li><span>Añadir Javadoc</span><kbd>Alt + Shift + J</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-project reveal">
+            <summary>
+              <span class="menu-letter">P</span>
+              <span class="menu-summary-text"><strong>Project</strong><span>Gestionar el proyecto</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Controla la compilación y las propiedades del proyecto abierto.</p>
+              <ul class="menu-actions">
+                <li><span>Compilar el proyecto</span><kbd>Build Project</kbd></li>
+                <li><span>Limpiar y recompilar</span><kbd>Clean…</kbd></li>
+                <li><span>Compilación automática</span><kbd>Build Automatically</kbd></li>
+                <li><span>Propiedades y librerías</span><kbd>Properties</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-run reveal">
+            <summary>
+              <span class="menu-letter">R</span>
+              <span class="menu-summary-text"><strong>Run</strong><span>Ejecutar y depurar</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Lanza el programa o detiene la ejecución para revisarla paso a paso.</p>
+              <ul class="menu-actions">
+                <li><span>Ejecutar</span><kbd>Ctrl + F11</kbd></li>
+                <li><span>Depurar</span><kbd>F11</kbd></li>
+                <li><span>Entrar en un método</span><kbd>F5</kbd></li>
+                <li><span>Pasar a la siguiente línea</span><kbd>F6</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-window reveal">
+            <summary>
+              <span class="menu-letter">W</span>
+              <span class="menu-summary-text"><strong>Window</strong><span>Organizar la interfaz</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Muestra u oculta vistas y cambia la disposición de la ventana.</p>
+              <ul class="menu-actions">
+                <li><span>Mostrar una vista</span><kbd>Alt + Shift + Q</kbd></li>
+                <li><span>Abrir Console o Problems</span><kbd>Show View</kbd></li>
+                <li><span>Cambiar de perspectiva</span><kbd>Perspective</kbd></li>
+                <li><span>Preferencias y tema</span><kbd>Preferences</kbd></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="menu-card menu-help reveal">
+            <summary>
+              <span class="menu-letter">H</span>
+              <span class="menu-summary-text"><strong>Help</strong><span>Consultar y ampliar</span></span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="menu-body">
+              <p>Accede a la documentación, a los atajos y a nuevas extensiones.</p>
+              <ul class="menu-actions">
+                <li><span>Ayuda contextual</span><kbd>F1</kbd></li>
+                <li><span>Ver todos los atajos</span><kbd>Ctrl + Shift + L</kbd></li>
+                <li><span>Instalar plugins</span><kbd>Eclipse Marketplace</kbd></li>
+                <li><span>Buscar actualizaciones</span><kbd>Check for Updates</kbd></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="reto">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">05 · Ponte a prueba</p>
+          <h2>Reto de programación</h2>
+          <p class="section-lead">Lee el código con calma y piensa qué escribiría en la consola. Parece sencillo, pero hay una trampa.</p>
+        </header>
+
+        <div class="challenge-grid">
+          <div class="challenge-code reveal">
+            <div class="code-head">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>Reto.java</span>
+              <span class="code-lang">Java</span>
+            </div>
+            <pre class="code-body"><code><span class="ln" data-ln="1"><span class="tok-kw">public class</span> <span class="tok-type">Reto</span> {</span>
+<span class="ln" data-ln="2">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span>
+<span class="ln" data-ln="3">        <span class="tok-type">int</span> a = <span class="tok-num">7</span>;</span>
+<span class="ln" data-ln="4">        <span class="tok-type">int</span> b = <span class="tok-num">3</span>;</span>
+<span class="ln" data-ln="5">&nbsp;</span>
+<span class="ln" data-ln="6">        System.out.<span class="tok-fn">println</span>(a + b);</span>
+<span class="ln" data-ln="7">        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a + b"</span>);</span>
+<span class="ln" data-ln="8">    }</span>
+<span class="ln" data-ln="9">}</span></code></pre>
+            <p class="code-note"><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg> Fíjate en la diferencia entre <code>a + b</code> y <code>"a + b"</code>.</p>
+          </div>
+
+          <div class="quiz-card reveal">
+            <p class="quiz-kicker">Pregunta</p>
+            <h3>¿Qué aparecerá en la consola?</h3>
+            <p>Elige una opción y comprueba si has acertado.</p>
+            <div class="quiz-options" id="quiz-options">
+              <button class="quiz-option" type="button" data-correct="true"><span class="letter">A</span><span><code>10</code> y <code>a + b</code></span></button>
+              <button class="quiz-option" type="button" data-correct="false"><span class="letter">B</span><span><code>73</code> y <code>a + b</code></span></button>
+              <button class="quiz-option" type="button" data-correct="false"><span class="letter">C</span><span><code>10</code> y <code>10</code></span></button>
+              <button class="quiz-option" type="button" data-correct="false"><span class="letter">D</span><span>Un error de compilación</span></button>
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary btn-sm" type="button" id="quiz-reveal" aria-expanded="false">Mostrar respuesta</button>
+              <button class="btn btn-outline btn-sm" type="button" id="quiz-reset"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Reiniciar</button>
+            </div>
+            <div class="quiz-answer" id="quiz-answer">
+              <p><strong>La respuesta correcta es la A.</strong> Sin comillas, Java suma los números: 7 + 3 = 10. Con comillas, el texto se imprime literalmente.</p>
+              <div class="answer-console">
+                <p><span class="prompt">›</span> 10</p>
+                <p><span class="prompt">›</span> a + b</p>
+                <p class="meta">Terminated · exit code 0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="errores">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">06 · Aprender del fallo</p>
+          <h2>Error y solución</h2>
+          <p class="section-lead">Un error no es el final: Eclipse te dice dónde está y te propone cómo corregirlo. Prueba el cambio de estado.</p>
+        </header>
+
+        <div class="error-layout">
+          <div class="demo-card reveal" id="error-demo">
+            <div class="demo-top">
+              <div class="segmented" role="group" aria-label="Estado del código">
+                <button class="is-active" type="button" data-error-state="error" aria-pressed="true">Con error</button>
+                <button type="button" data-error-state="fixed" aria-pressed="false">Corregido</button>
+              </div>
+              <span class="demo-file">Promedio.java</span>
+            </div>
+
+            <div class="demo-code" data-code="error">
+              <span class="ln" data-ln="1"><span class="tok-kw">public class</span> <span class="tok-type">Promedio</span> {</span>
+              <span class="ln" data-ln="2">&nbsp;</span>
+              <span class="ln" data-ln="3">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span>
+              <span class="ln" data-ln="4">        <span class="tok-type">double</span> nota1 = <span class="tok-num">8.5</span>;</span>
+              <span class="ln" data-ln="5">        <span class="tok-type">double</span> nota2 = <span class="tok-num">6.5</span>;</span>
+              <span class="ln" data-ln="6">        <span class="tok-type">double</span> promedio = (nota1 + nota2) / <span class="tok-num">2</span>;</span>
+              <span class="ln" data-ln="7">&nbsp;</span>
+              <span class="ln is-error" data-ln="8">        System.out.<span class="tok-err">printline</span>(<span class="tok-str">"Promedio: "</span> + promedio);</span>
+              <span class="ln" data-ln="9">    }</span>
+              <span class="ln" data-ln="10">}</span>
+            </div>
+
+            <div class="demo-code" data-code="fixed" hidden>
+              <span class="ln" data-ln="1"><span class="tok-kw">public class</span> <span class="tok-type">Promedio</span> {</span>
+              <span class="ln" data-ln="2">&nbsp;</span>
+              <span class="ln" data-ln="3">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span>
+              <span class="ln" data-ln="4">        <span class="tok-type">double</span> nota1 = <span class="tok-num">8.5</span>;</span>
+              <span class="ln" data-ln="5">        <span class="tok-type">double</span> nota2 = <span class="tok-num">6.5</span>;</span>
+              <span class="ln" data-ln="6">        <span class="tok-type">double</span> promedio = (nota1 + nota2) / <span class="tok-num">2</span>;</span>
+              <span class="ln" data-ln="7">&nbsp;</span>
+              <span class="ln" data-ln="8">        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Promedio: "</span> + promedio);</span>
+              <span class="ln" data-ln="9">    }</span>
+              <span class="ln" data-ln="10">}</span>
+            </div>
+
+            <div class="demo-panels">
+              <div class="demo-panel">
+                <h4><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg> Problems <span class="badge err" data-panel="error">1 error</span><span class="badge ok" data-panel="fixed" hidden>0 errors</span></h4>
+                <div data-panel="error">
+                  <p class="problem-line"><span class="problem-x">×</span> <span>The method <code>printline(String)</code> is undefined for the type <code>PrintStream</code></span><span class="loc">línea 8</span></p>
+                </div>
+                <div data-panel="fixed" hidden>
+                  <p class="problem-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> No problems have been detected.</p>
+                </div>
+              </div>
+              <div class="demo-panel">
+                <h4><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Console</h4>
+                <div data-panel="error">
+                  <p class="console-muted">El programa no se puede ejecutar: hay errores de compilación.</p>
+                </div>
+                <div data-panel="fixed" hidden>
+                  <pre class="console-output">Promedio: 7.5
+<span class="muted">Terminated · exit code 0</span></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-steps">
+            <article class="err-step reveal">
+              <span class="err-num">01</span>
+              <div>
+                <h3>El error</h3>
+                <p><code>printline</code> no existe en Java. El método correcto es <code>println</code>. Es un error de compilación: el programa no puede ejecutarse hasta corregirlo.</p>
+              </div>
+            </article>
+
+            <article class="err-step reveal">
+              <span class="err-num">02</span>
+              <div>
+                <h3>Cómo lo detecta Eclipse</h3>
+                <ul>
+                  <li>Compila en segundo plano mientras escribes o al guardar.</li>
+                  <li>Subraya <code>printline</code> en rojo y marca la línea en el margen.</li>
+                  <li>Añade el error al panel <strong>Problems</strong> con su ubicación.</li>
+                  <li>Con <kbd>Ctrl + 1</kbd> ofrece una corrección rápida: cambiar a <code>println</code>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="err-step reveal">
+              <span class="err-num">03</span>
+              <div>
+                <h3>La solución</h3>
+                <p>Al aceptar la corrección rápida, el error desaparece, el proyecto compila y la consola muestra el resultado.</p>
+                <button class="btn btn-primary btn-sm" type="button" id="error-fix">Aplicar corrección <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="clase">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">07 · Nuestro día a día</p>
+          <h2>Eclipse en clase</h2>
+          <p class="section-lead">Esto es lo que hacemos realmente con Eclipse en cada práctica, desde crear el proyecto hasta revisar el resultado.</p>
+        </header>
+
+        <div class="class-grid">
+          <article class="class-card reveal">
+            <span class="class-num">01</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Crear proyectos</h3>
+            <p>Empezamos con <strong>File → New → Java Project</strong>. Elegimos el nombre y la versión de Java para dejar listo el espacio de trabajo.</p>
+            <span class="class-tag">New Java Project</span>
+          </article>
+          <article class="class-card reveal">
+            <span class="class-num">02</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg> Crear paquetes y clases</h3>
+            <p>Organizamos el código por temas dentro de <code>src</code> y creamos clases con su método <code>main</code> para poder ejecutarlas.</p>
+            <span class="class-tag">New Package · New Class</span>
+          </article>
+          <article class="class-card reveal">
+            <span class="class-num">03</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Escribir programas</h3>
+            <p>Usamos el editor, el coloreado de sintaxis, el autocompletado y las plantillas para escribir el código con menos errores.</p>
+            <span class="class-tag">Editor · Ctrl + Espacio</span>
+          </article>
+          <article class="class-card reveal">
+            <span class="class-num">04</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg> Corregir errores</h3>
+            <p>Leemos el panel <strong>Problems</strong>, seguimos las marcas rojas del editor y aplicamos las correcciones rápidas cuando nos sirven.</p>
+            <span class="class-tag">Problems · Quick Fix</span>
+          </article>
+          <article class="class-card reveal">
+            <span class="class-num">05</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Ejecutar código</h3>
+            <p>Lanzamos el programa con <strong>Run</strong> y comprobamos en la consola si el resultado es el que esperábamos.</p>
+            <span class="class-tag">Run · Ctrl + F11</span>
+          </article>
+          <article class="class-card reveal">
+            <span class="class-num">06</span>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg> Utilizar el depurador</h3>
+            <p>Colocamos puntos de interrupción, avanzamos paso a paso y observamos las variables para entender qué hace el programa.</p>
+            <span class="class-tag">Debug · Breakpoints</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section valuation" id="valoracion">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">08 · Nuestra opinión</p>
+          <h2>Nuestra valoración</h2>
+          <p class="section-lead">Después de varias prácticas, cada uno se queda con algo distinto de Eclipse.</p>
+        </header>
+
+        <div class="value-grid">
+          <article class="value-card reveal">
+            <div class="value-head">
+              <span class="avatar">FJ</span>
+              <div><h3>Francisco Jesús García Ocaña</h3><span>Mi herramienta favorita: el depurador</span></div>
+            </div>
+            <blockquote>“Lo que más me ha ayudado es el depurador. Poder parar el programa en un breakpoint y ver cómo cambian las variables paso a paso hace que entienda mucho mejor qué está pasando, en lugar de imaginarlo. El panel Problems también es muy útil: te dice exactamente dónde está el fallo.”</blockquote>
+            <div class="value-tags"><span class="value-tag">Depurador</span><span class="value-tag">Breakpoints</span><span class="value-tag">Variables</span></div>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="value-head">
+              <span class="avatar avatar--cyan">DA</span>
+              <div><h3>Daniel Arroyo Camarena</h3><span>La ventaja: todo en un mismo sitio</span></div>
+            </div>
+            <blockquote>“Frente a programar sin IDE, la gran ventaja es tener todo integrado. No tengo que saltar entre editor, terminal y compilador: Eclipse me avisa de los errores mientras escribo, me autocompleta el código y organiza los archivos del proyecto. Eso ahorra tiempo y evita errores tontos.”</blockquote>
+            <div class="value-tags"><span class="value-tag">Autocompletado</span><span class="value-tag">Problems</span><span class="value-tag">Un solo entorno</span></div>
+          </article>
+        </div>
+
+        <div class="value-summary reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+          <p><strong>En resumen:</strong> Eclipse convierte tareas dispersas en un único flujo de trabajo: escribir, compilar, corregir y ejecutar sin salir de la misma ventana.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong>Eclipse: del código al programa</strong>
+            <span>Francisco Jesús García Ocaña · Daniel Arroyo Camarena</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="#que-es">Qué es</a>
+          <a href="#recorrido">Recorrido</a>
+          <a href="#interfaz">Interfaz</a>
+          <a href="#reto">Reto</a>
+          <a href="#valoracion">Valoración</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>Proyecto de clase · 2026 · Hecho con HTML, CSS y JavaScript.</p>
+        <p>Interfaz recreada con fines educativos. Eclipse es una marca de la Eclipse Foundation.</p>
+        <a href="#inicio">Volver arriba ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
