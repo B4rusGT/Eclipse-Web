@@ -59,6 +59,135 @@
   window.addEventListener("resize", updateProgress);
   updateProgress();
 
+  /* ---------- Historia de Eclipse (Eje cronológico) ---------- */
+
+  const historyEras = [
+    {
+      badge: "Noviembre de 2001",
+      version: "Eclipse 1.0",
+      title: "IBM libera el proyecto como código abierto",
+      text: "Desarrollado originalmente por Object Technology International (OTI) para sustituir a VisualAge, IBM decidió liberar Eclipse bajo licencia abierta y crear un consorcio inicial junto a empresas como Red Hat, Borland y SuSE.",
+      factTitle: "¿Por qué se llama Eclipse?",
+      fact: "No tiene relación directa con la astronomía: el nombre nació como un guiño competitivo para «eclipsar» a Microsoft Visual Studio en el mercado de herramientas de desarrollo.",
+      statKicker: "Arquitectura pionera",
+      statValue: "SWT + Plugins",
+      statDesc: "Diseño modular basado en extensiones que permitía añadir nuevos lenguajes y herramientas sin tocar el núcleo."
+    },
+    {
+      badge: "Febrero de 2004",
+      version: "Eclipse 3.0 · OSGi",
+      title: "Nace la Eclipse Foundation independiente",
+      text: "Eclipse deja de estar controlado por IBM y pasa a gestionarse mediante una fundación sin ánimo de lucro. En la versión 3.0 adopta el estándar OSGi (Equinox), convirtiéndose en una plataforma universal para aplicaciones de escritorio.",
+      factTitle: "Impacto en la industria",
+      fact: "Miles de empresas comenzaron a construir sus propias herramientas internas y productos comerciales sobre Eclipse RCP (Rich Client Platform).",
+      statKicker: "Gobernanza abierta",
+      statValue: "Eclipse Foundation",
+      statDesc: "Comunidad global independiente respaldada por cientos de organizaciones tecnológicas y universidades."
+    },
+    {
+      badge: "2006 – 2017",
+      version: "Callisto → Oxygen",
+      title: "La era de los trenes de lanzamiento anuales",
+      text: "Cada mes de junio, decenas de proyectos se coordinaban para publicarse el mismo día bajo nombres astronómicos y mitológicos: Callisto, Europa, Ganymede, Galileo, Helios, Indigo, Juno, Kepler, Luna, Mars, Neon y Oxygen.",
+      factTitle: "Estándar en aulas y empresas",
+      fact: "Durante más de una década fue el IDE de referencia indiscutible para el desarrollo Java empresarial (Java EE) y en ciclos formativos de programación.",
+      statKicker: "Tradición astronómica",
+      statValue: "12 lanzamientos",
+      statDesc: "Sincronización anual de millones de líneas de código bajo nombres ordenados alfabéticamente."
+    },
+    {
+      badge: "Septiembre de 2018",
+      version: "Eclipse 2018-09",
+      title: "Actualizaciones cada tres meses",
+      text: "Para adaptarse al ritmo rápido de las nuevas versiones de Java (que pasaron a publicarse cada 6 meses), Eclipse abandonó los nombres temáticos y adoptó un calendario trimestral: marzo (03), junio (06), septiembre (09) y diciembre (12).",
+      factTitle: "Soporte inmediato para Java",
+      fact: "Gracias a este cambio, los desarrolladores reciben soporte para las últimas novedades del lenguaje Java pocas semanas después de su salida.",
+      statKicker: "Ritmo ágil",
+      statValue: "4 versiones / año",
+      statDesc: "Identificadas directamente por año y mes (como 2024-12 o 2025-03) para facilitar su mantenimiento."
+    },
+    {
+      badge: "Actualidad",
+      version: "IDE + Cloud + IoT",
+      title: "Mucho más que un IDE de escritorio",
+      text: "Hoy la Eclipse Foundation alberga más de 400 proyectos: desde el clásico Eclipse IDE para Java y C/C++ hasta herramientas en la nube como Eclipse Che, Jakarta EE, Adoptium (Temurin JDK) y estándares para automoción e IoT.",
+      factTitle: "Un legado vivo",
+      fact: "Aunque hoy compite con editores ligeros como VS Code o IntelliJ IDEA, sigue siendo uno de los pilares fundamentales del ecosistema Java mundial.",
+      statKicker: "Ecosistema global",
+      statValue: "+400 proyectos",
+      statDesc: "Incluye el entorno de ejecución Java Temurin, Jakarta EE y herramientas modernas en navegador."
+    }
+  ];
+
+  const tlNodes = Array.from(document.querySelectorAll(".tl-node"));
+  const tlFill = document.getElementById("tl-fill");
+  const tlBadge = document.getElementById("tl-badge");
+  const tlVersion = document.getElementById("tl-version");
+  const tlTitle = document.getElementById("tl-title");
+  const tlText = document.getElementById("tl-text");
+  const tlFactTitle = document.getElementById("tl-fact-title");
+  const tlFact = document.getElementById("tl-fact");
+  const tlStatKicker = document.getElementById("tl-stat-kicker");
+  const tlStatValue = document.getElementById("tl-stat-value");
+  const tlStatDesc = document.getElementById("tl-stat-desc");
+  const tlCount = document.getElementById("tl-count");
+  const tlPrev = document.getElementById("tl-prev");
+  const tlNext = document.getElementById("tl-next");
+  let currentEra = -1;
+
+  function showHistoryEra(index) {
+    if (!tlNodes.length || !tlTitle) return;
+    const clamped = Math.max(0, Math.min(historyEras.length - 1, index));
+    if (clamped === currentEra) return;
+    currentEra = clamped;
+    const era = historyEras[currentEra];
+
+    tlNodes.forEach(function (node, idx) {
+      const active = idx === currentEra;
+      node.classList.toggle("is-active", active);
+      node.classList.toggle("is-passed", idx < currentEra);
+      node.setAttribute("aria-pressed", String(active));
+    });
+
+    if (tlFill) {
+      const pct = (currentEra / (historyEras.length - 1)) * 100;
+      tlFill.style.width = pct + "%";
+    }
+
+    tlBadge.textContent = era.badge;
+    tlVersion.textContent = era.version;
+    tlTitle.textContent = era.title;
+    tlText.textContent = era.text;
+    if (tlFactTitle) tlFactTitle.textContent = era.factTitle;
+    tlFact.textContent = era.fact;
+    tlStatKicker.textContent = era.statKicker;
+    tlStatValue.textContent = era.statValue;
+    tlStatDesc.textContent = era.statDesc;
+    if (tlCount) tlCount.textContent = currentEra + 1 + " / " + historyEras.length;
+    if (tlPrev) tlPrev.disabled = currentEra === 0;
+    if (tlNext) tlNext.disabled = currentEra === historyEras.length - 1;
+  }
+
+  tlNodes.forEach(function (node) {
+    node.addEventListener("click", function () {
+      showHistoryEra(Number(node.dataset.era));
+    });
+  });
+
+  if (tlPrev) {
+    tlPrev.addEventListener("click", function () {
+      showHistoryEra(currentEra - 1);
+    });
+  }
+
+  if (tlNext) {
+    tlNext.addEventListener("click", function () {
+      showHistoryEra(currentEra + 1);
+    });
+  }
+
+  showHistoryEra(0);
+
   /* ---------- El viaje de un programa ---------- */
 
   const journeySteps = [
@@ -673,7 +802,41 @@
         .to(threeState, { rotY: 1.6, duration: 2 }, 0)
         .to({}, { duration: 0.45 });
 
-      // 2. RECORRIDO (#recorrido)
+      // 2. HISTORIA (#historia)
+      gsap.set("#historia .s-head", { opacity: 0, y: 22 });
+      gsap.set("#historia .s-item", { opacity: 0, y: 24 });
+
+      const tlHistoria = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#historia",
+          start: "top top",
+          end: "+=2600",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: -2.2, posZ: -1.6, wireOpacity: 0.1, particleOpacity: 0.18, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: -2.2, posZ: -1.6, wireOpacity: 0.1, particleOpacity: 0.18, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(2, self.progress);
+            if (self.progress >= 0.18) {
+              const eraProgress = Math.min(1, (self.progress - 0.18) / 0.72);
+              const targetEra = Math.min(4, Math.floor(eraProgress * 5));
+              showHistoryEra(targetEra);
+            }
+          }
+        }
+      });
+
+      tlHistoria
+        .to("#historia .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#historia .s-item", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" })
+        .to(threeState, { rotY: 2.15, duration: 2.4 }, 0)
+        .to({}, { duration: 1.6 });
+
+      // 3. RECORRIDO (#recorrido)
       gsap.set("#recorrido .s-head", { opacity: 0, y: 22 });
       gsap.set("#recorrido .s-item", { opacity: 0, y: 24 });
 
@@ -691,7 +854,7 @@
             gsap.to(threeState, { posX: 2.4, posZ: -0.8, wireOpacity: 0.18, particleOpacity: 0.28, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(2, self.progress);
+            updateSlideHUD(3, self.progress);
             if (self.progress >= 0.18) {
               const stepProgress = Math.min(1, (self.progress - 0.18) / 0.72);
               const targetStep = Math.min(5, Math.floor(stepProgress * 6));
@@ -725,7 +888,7 @@
             gsap.to(threeState, { posX: 0, posZ: -2.2, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(3, self.progress);
+            updateSlideHUD(4, self.progress);
             if (self.progress >= 0.22) {
               const zProg = Math.min(1, (self.progress - 0.22) / 0.68);
               const zIdx = Math.min(zoneOrder.length - 1, Math.floor(zProg * zoneOrder.length));
@@ -759,7 +922,7 @@
             gsap.to(threeState, { posX: 2.5, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(4, self.progress);
+            updateSlideHUD(5, self.progress);
           }
         }
       });
@@ -794,7 +957,7 @@
             gsap.to(threeState, { posX: -2.4, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(5, self.progress);
+            updateSlideHUD(6, self.progress);
           }
         }
       });
@@ -829,7 +992,7 @@
             gsap.to(threeState, { posX: 2.3, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(6, self.progress);
+            updateSlideHUD(7, self.progress);
           }
         }
       });
@@ -864,7 +1027,7 @@
             gsap.to(threeState, { posX: 0, posZ: -2.0, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(7, self.progress);
+            updateSlideHUD(8, self.progress);
           }
         }
       });
@@ -899,7 +1062,7 @@
             gsap.to(threeState, { posX: 0, posZ: -0.6, wireOpacity: 0.18, particleOpacity: 0.3, duration: 0.8 });
           },
           onUpdate: function (self) {
-            updateSlideHUD(8, self.progress);
+            updateSlideHUD(9, self.progress);
           }
         }
       });

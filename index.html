@@ -17,17 +17,18 @@
 
   <!-- Indicador lateral de diapositiva y progreso interno -->
   <aside class="slide-hud" aria-label="Progreso de presentación">
-    <div class="slide-hud-counter"><span id="hud-current">01</span> / 09</div>
+    <div class="slide-hud-counter"><span id="hud-current">01</span> / 10</div>
     <nav class="slide-hud-pills" aria-label="Saltar a diapositiva">
       <a href="#inicio" class="hud-pill is-active" data-slide="0" title="Inicio"><span class="hud-pill-fill"></span></a>
       <a href="#que-es" class="hud-pill" data-slide="1" title="01 · Qué es"><span class="hud-pill-fill"></span></a>
-      <a href="#recorrido" class="hud-pill" data-slide="2" title="02 · Recorrido"><span class="hud-pill-fill"></span></a>
-      <a href="#interfaz" class="hud-pill" data-slide="3" title="03 · Interfaz"><span class="hud-pill-fill"></span></a>
-      <a href="#menus" class="hud-pill" data-slide="4" title="04 · Menús"><span class="hud-pill-fill"></span></a>
-      <a href="#reto" class="hud-pill" data-slide="5" title="05 · Reto"><span class="hud-pill-fill"></span></a>
-      <a href="#errores" class="hud-pill" data-slide="6" title="06 · Errores"><span class="hud-pill-fill"></span></a>
-      <a href="#clase" class="hud-pill" data-slide="7" title="07 · En clase"><span class="hud-pill-fill"></span></a>
-      <a href="#valoracion" class="hud-pill" data-slide="8" title="08 · Valoración"><span class="hud-pill-fill"></span></a>
+      <a href="#historia" class="hud-pill" data-slide="2" title="02 · Historia"><span class="hud-pill-fill"></span></a>
+      <a href="#recorrido" class="hud-pill" data-slide="3" title="03 · Recorrido"><span class="hud-pill-fill"></span></a>
+      <a href="#interfaz" class="hud-pill" data-slide="4" title="04 · Interfaz"><span class="hud-pill-fill"></span></a>
+      <a href="#menus" class="hud-pill" data-slide="5" title="05 · Menús"><span class="hud-pill-fill"></span></a>
+      <a href="#reto" class="hud-pill" data-slide="6" title="06 · Reto"><span class="hud-pill-fill"></span></a>
+      <a href="#errores" class="hud-pill" data-slide="7" title="07 · Errores"><span class="hud-pill-fill"></span></a>
+      <a href="#clase" class="hud-pill" data-slide="8" title="08 · En clase"><span class="hud-pill-fill"></span></a>
+      <a href="#valoracion" class="hud-pill" data-slide="9" title="09 · Valoración"><span class="hud-pill-fill"></span></a>
     </nav>
   </aside>
 
@@ -74,6 +75,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Secciones">
         <a href="#inicio">Inicio</a>
         <a href="#que-es">Qué es</a>
+        <a href="#historia">Historia</a>
         <a href="#recorrido">Recorrido</a>
         <a href="#interfaz">Interfaz</a>
         <a href="#menus">Menús</a>
@@ -238,10 +240,87 @@
       </div>
     </section>
 
+    <section class="section section--tint history slide-section" id="historia" data-theme="light">
+      <div class="container">
+        <header class="section-head s-head">
+          <p class="eyebrow">02 · Evolución</p>
+          <h2>Historia de Eclipse</h2>
+          <p class="section-lead">De un proyecto interno de IBM a uno de los ecosistemas de código abierto más influyentes del desarrollo de software.</p>
+        </header>
+
+        <div class="timeline-shell s-item">
+          <div class="timeline-track" role="group" aria-label="Hitos históricos de Eclipse">
+            <div class="timeline-line" aria-hidden="true"><span class="timeline-line-fill" id="tl-fill"></span></div>
+
+            <button class="tl-node is-active" type="button" data-era="0" aria-pressed="true">
+              <span class="tl-dot"></span>
+              <span class="tl-year">2001</span>
+              <span class="tl-label">El origen en IBM</span>
+            </button>
+
+            <button class="tl-node" type="button" data-era="1" aria-pressed="false">
+              <span class="tl-dot"></span>
+              <span class="tl-year">2004</span>
+              <span class="tl-label">Eclipse Foundation</span>
+            </button>
+
+            <button class="tl-node" type="button" data-era="2" aria-pressed="false">
+              <span class="tl-dot"></span>
+              <span class="tl-year">2006</span>
+              <span class="tl-label">Trenes de lanzamiento</span>
+            </button>
+
+            <button class="tl-node" type="button" data-era="3" aria-pressed="false">
+              <span class="tl-dot"></span>
+              <span class="tl-year">2018</span>
+              <span class="tl-label">Cadencia trimestral</span>
+            </button>
+
+            <button class="tl-node" type="button" data-era="4" aria-pressed="false">
+              <span class="tl-dot"></span>
+              <span class="tl-year">Hoy</span>
+              <span class="tl-label">Nube y ecosistema</span>
+            </button>
+          </div>
+
+          <article class="timeline-card" aria-live="polite">
+            <div class="tl-card-main">
+              <div class="tl-meta">
+                <span class="tl-badge" id="tl-badge">Noviembre de 2001</span>
+                <span class="tl-version" id="tl-version">Eclipse 1.0</span>
+              </div>
+              <h3 id="tl-title">IBM libera el proyecto como código abierto</h3>
+              <p id="tl-text">Desarrollado originalmente por Object Technology International (OTI) para sustituir a VisualAge, IBM decidió liberar Eclipse bajo licencia abierta y crear un consorcio inicial junto a empresas como Red Hat, Borland y SuSE.</p>
+              <div class="tl-curiosity">
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                <div>
+                  <strong id="tl-fact-title">¿Por qué se llama Eclipse?</strong>
+                  <span id="tl-fact">No tiene relación directa con la astronomía: el nombre nació como un guiño competitivo para «eclipsar» a Microsoft Visual Studio en el mercado de herramientas de desarrollo.</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="tl-card-side">
+              <div class="tl-stat">
+                <span class="tl-stat-kicker" id="tl-stat-kicker">Arquitectura pionera</span>
+                <strong class="tl-stat-value" id="tl-stat-value">SWT + Plugins</strong>
+                <p class="tl-stat-desc" id="tl-stat-desc">Diseño modular basado en extensiones que permitía añadir nuevos lenguajes y herramientas sin tocar el núcleo.</p>
+              </div>
+              <div class="tl-controls">
+                <button type="button" class="btn btn-outline btn-sm" id="tl-prev" disabled><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Anterior</button>
+                <span class="tl-count" id="tl-count">1 / 5</span>
+                <button type="button" class="btn btn-primary btn-sm" id="tl-next">Siguiente <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section journey slide-section" id="recorrido" data-theme="dark">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">02 · El recorrido</p>
+          <p class="eyebrow">03 · El recorrido</p>
           <h2>El viaje de un programa</h2>
           <p class="section-lead">Seis pasos desde una idea hasta el resultado en la consola. Haz scroll o pulsa cada etapa para ver qué ocurre.</p>
         </header>
@@ -284,7 +363,7 @@
     <section class="section section--tint slide-section" id="interfaz" data-theme="light">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">03 · La ventana de trabajo</p>
+          <p class="eyebrow">04 · La ventana de trabajo</p>
           <h2>Conoce la interfaz</h2>
           <p class="section-lead">Eclipse organiza todo en zonas. Haz scroll o pulsa los números de la recreación para descubrir qué hace cada una.</p>
         </header>
@@ -375,7 +454,7 @@
     <section class="section slide-section" id="menus" data-theme="light">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">04 · La barra superior</p>
+          <p class="eyebrow">05 · La barra superior</p>
           <h2>Los menús principales</h2>
           <p class="section-lead">Cada menú tiene una misión. Despliega las tarjetas para ver las acciones que más se usan en clase.</p>
         </header>
@@ -464,7 +543,7 @@
     <section class="section section--tint slide-section" id="reto" data-theme="light">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">05 · Ponte a prueba</p>
+          <p class="eyebrow">06 · Ponte a prueba</p>
           <h2>Reto de programación</h2>
           <p class="section-lead">Lee el código con calma y piensa qué escribiría en la consola. Parece sencillo, pero hay una trampa.</p>
         </header>
@@ -518,7 +597,7 @@
     <section class="section slide-section" id="errores" data-theme="light">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">06 · Aprender del fallo</p>
+          <p class="eyebrow">07 · Aprender del fallo</p>
           <h2>Error y solución</h2>
           <p class="section-lead">Un error no es el final: Eclipse te dice dónde está y te propone cómo corregirlo. Prueba el cambio de estado.</p>
         </header>
@@ -620,7 +699,7 @@
     <section class="section section--tint slide-section" id="clase" data-theme="light">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">07 · Nuestro día a día</p>
+          <p class="eyebrow">08 · Nuestro día a día</p>
           <h2>Eclipse en clase</h2>
           <p class="section-lead">Esto es lo que hacemos realmente con Eclipse en cada práctica, desde crear el proyecto hasta revisar el resultado.</p>
         </header>
@@ -669,7 +748,7 @@
     <section class="section valuation slide-section" id="valoracion" data-theme="dark">
       <div class="container">
         <header class="section-head s-head">
-          <p class="eyebrow">08 · Nuestra opinión</p>
+          <p class="eyebrow">09 · Nuestra opinión</p>
           <h2>Nuestra valoración</h2>
           <p class="section-lead">Después de varias prácticas, cada uno se queda con algo distinto de Eclipse.</p>
         </header>
@@ -710,6 +789,7 @@
         </div>
         <nav class="footer-links" aria-label="Enlaces del pie de página">
           <a href="#que-es">Qué es</a>
+          <a href="#historia">Historia</a>
           <a href="#recorrido">Recorrido</a>
           <a href="#interfaz">Interfaz</a>
           <a href="#reto">Reto</a>
