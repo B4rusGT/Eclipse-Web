@@ -5,13 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eclipse: del código al programa</title>
   <meta name="description" content="Proyecto de clase sobre Eclipse: qué es un IDE, cómo se recorre un programa, la interfaz, los menús, un reto y la resolución de errores.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230b0e22'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%238b5cf6' stroke-width='5'/%3E%3Cpath d='M8 30a26 26 0 0 1 48-14' fill='none' stroke='%2322d3ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%230d101b'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%236366f1' stroke-width='4'/%3E%3Cpath d='M8 30a26 26 0 0 1 48-14' fill='none' stroke='%23cbd5e1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Lienzo 3D interactivo de fondo -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <!-- Indicador lateral de diapositiva y progreso interno -->
+  <aside class="slide-hud" aria-label="Progreso de presentación">
+    <div class="slide-hud-counter"><span id="hud-current">01</span> / 09</div>
+    <nav class="slide-hud-pills" aria-label="Saltar a diapositiva">
+      <a href="#inicio" class="hud-pill is-active" data-slide="0" title="Inicio"><span class="hud-pill-fill"></span></a>
+      <a href="#que-es" class="hud-pill" data-slide="1" title="01 · Qué es"><span class="hud-pill-fill"></span></a>
+      <a href="#recorrido" class="hud-pill" data-slide="2" title="02 · Recorrido"><span class="hud-pill-fill"></span></a>
+      <a href="#interfaz" class="hud-pill" data-slide="3" title="03 · Interfaz"><span class="hud-pill-fill"></span></a>
+      <a href="#menus" class="hud-pill" data-slide="4" title="04 · Menús"><span class="hud-pill-fill"></span></a>
+      <a href="#reto" class="hud-pill" data-slide="5" title="05 · Reto"><span class="hud-pill-fill"></span></a>
+      <a href="#errores" class="hud-pill" data-slide="6" title="06 · Errores"><span class="hud-pill-fill"></span></a>
+      <a href="#clase" class="hud-pill" data-slide="7" title="07 · En clase"><span class="hud-pill-fill"></span></a>
+      <a href="#valoracion" class="hud-pill" data-slide="8" title="08 · Valoración"><span class="hud-pill-fill"></span></a>
+    </nav>
+  </aside>
+
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
     <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></symbol>
@@ -67,8 +86,7 @@
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="hero-bg" aria-hidden="true"></div>
+    <section class="hero slide-section" id="inicio" data-theme="dark">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow eyebrow--light"><span class="dot"></span> Proyecto de clase · Entornos de desarrollo</p>
@@ -91,7 +109,7 @@
             <a class="btn btn-primary" href="#recorrido">Empezar el recorrido <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn-ghost" href="#interfaz">Conocer la interfaz</a>
           </div>
-          <ul class="hero-facts">
+          <ul class="hero-facts hero-step">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> IDE completo</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Gratuito y de código abierto</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Java y otros lenguajes</li>
@@ -103,30 +121,30 @@
             <svg class="hero-orb" viewBox="0 0 420 420">
               <defs>
                 <radialGradient id="orbGlow">
-                  <stop offset="0" stop-color="#6d5efc" stop-opacity=".55"/>
-                  <stop offset=".62" stop-color="#6d5efc" stop-opacity=".12"/>
-                  <stop offset="1" stop-color="#6d5efc" stop-opacity="0"/>
+                  <stop offset="0" stop-color="#4f46e5" stop-opacity=".22"/>
+                  <stop offset=".62" stop-color="#4f46e5" stop-opacity=".06"/>
+                  <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
                 </radialGradient>
                 <linearGradient id="orbRing" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#22d3ee"/>
-                  <stop offset=".5" stop-color="#8b5cf6"/>
-                  <stop offset="1" stop-color="#5b4bdb"/>
+                  <stop stop-color="#e2e8f0"/>
+                  <stop offset=".55" stop-color="#818cf8"/>
+                  <stop offset="1" stop-color="#4338ca"/>
                 </linearGradient>
               </defs>
               <circle cx="210" cy="210" r="200" fill="url(#orbGlow)"/>
-              <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(139,92,246,.22)" stroke-width="1" stroke-dasharray="3 9"/>
-              <circle cx="210" cy="210" r="128" fill="#05070f"/>
-              <circle cx="210" cy="210" r="128" fill="none" stroke="url(#orbRing)" stroke-width="2" opacity=".9"/>
-              <path d="M 84 196 A 128 128 0 0 1 336 196" fill="none" stroke="url(#orbRing)" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="84" cy="92" r="2" fill="#22d3ee" opacity=".75"/>
-              <circle cx="350" cy="120" r="1.6" fill="#a78bfa"/>
-              <circle cx="330" cy="322" r="2.2" fill="#22d3ee" opacity=".5"/>
-              <circle cx="100" cy="312" r="1.4" fill="#fff" opacity=".5"/>
-              <circle cx="296" cy="74" r="1.4" fill="#fff" opacity=".4"/>
+              <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(148,163,184,.18)" stroke-width="1" stroke-dasharray="3 9"/>
+              <circle cx="210" cy="210" r="128" fill="#090c15"/>
+              <circle cx="210" cy="210" r="128" fill="none" stroke="url(#orbRing)" stroke-width="1.5" opacity=".75"/>
+              <path d="M 84 196 A 128 128 0 0 1 336 196" fill="none" stroke="url(#orbRing)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="84" cy="92" r="1.6" fill="#cbd5e1" opacity=".45"/>
+              <circle cx="350" cy="120" r="1.4" fill="#94a3b8" opacity=".5"/>
+              <circle cx="330" cy="322" r="1.8" fill="#cbd5e1" opacity=".35"/>
+              <circle cx="100" cy="312" r="1.2" fill="#fff" opacity=".35"/>
+              <circle cx="296" cy="74" r="1.2" fill="#fff" opacity=".3"/>
             </svg>
           </div>
 
-          <div class="float-card code-card">
+          <div class="float-card code-card hero-step">
             <div class="fc-head"><span class="win-dots"><i></i><i></i><i></i></span><span>HolaMundo.java</span></div>
             <pre class="fc-code"><code><span class="tok-kw">public class</span> <span class="tok-type">HolaMundo</span> {
   <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {
@@ -135,27 +153,27 @@
 }</code></pre>
           </div>
 
-          <div class="float-card console-card">
+          <div class="float-card console-card hero-step">
             <div class="fc-head"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Console</span><span class="fc-status">●</span></div>
             <p class="fc-line"><span class="prompt">›</span> Hola, mundo</p>
             <p class="fc-meta">Terminated · exit code 0</p>
           </div>
 
-          <div class="float-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 0 errores</div>
+          <div class="float-badge hero-step"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 0 errores</div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="que-es">
+    <section class="section slide-section" id="que-es" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">01 · Fundamentos</p>
           <h2>¿Qué es Eclipse?</h2>
           <p class="section-lead">Mucho más que un editor de texto: un entorno pensado para acompañarte desde la primera línea hasta el programa en marcha.</p>
         </header>
 
         <div class="definition-grid">
-          <article class="definition-card reveal">
+          <article class="definition-card s-item">
             <span class="quote-mark" aria-hidden="true">“</span>
             <h3>Un taller completo para programar</h3>
             <p class="definition-text"><strong>Eclipse</strong> es un <strong>IDE de código abierto</strong>: una aplicación gratuita y multiplataforma que reúne las herramientas necesarias para crear software. Se hizo famoso con <strong>Java</strong>, pero también admite otros lenguajes mediante plugins.</p>
@@ -175,7 +193,7 @@
             </ul>
           </article>
 
-          <aside class="ide-card reveal">
+          <aside class="ide-card s-item">
             <p class="ide-kicker">Las siglas</p>
             <div class="ide-acronym" aria-label="IDE: Entorno de Desarrollo Integrado">
               <span>I</span><span>D</span><span>E</span>
@@ -191,8 +209,8 @@
           </aside>
         </div>
 
-        <div class="compare reveal">
-          <div class="compare-card compare-card--bad">
+        <div class="compare">
+          <div class="compare-card compare-card--bad s-item">
             <div class="compare-head">
               <span class="compare-icon"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></span>
               <h3>Programar sin IDE</h3>
@@ -204,7 +222,7 @@
               <li>Organizar archivos y dependencias depende de ti.</li>
             </ul>
           </div>
-          <div class="compare-card compare-card--good">
+          <div class="compare-card compare-card--good s-item">
             <div class="compare-head">
               <span class="compare-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
               <h3>Programar con Eclipse</h3>
@@ -220,15 +238,15 @@
       </div>
     </section>
 
-    <section class="section journey" id="recorrido">
+    <section class="section journey slide-section" id="recorrido" data-theme="dark">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">02 · El recorrido</p>
           <h2>El viaje de un programa</h2>
-          <p class="section-lead">Seis pasos desde una idea hasta el resultado en la consola. Pulsa cada etapa para ver qué ocurre.</p>
+          <p class="section-lead">Seis pasos desde una idea hasta el resultado en la consola. Haz scroll o pulsa cada etapa para ver qué ocurre.</p>
         </header>
 
-        <div class="journey-shell reveal">
+        <div class="journey-shell s-item">
           <div class="stepper" role="group" aria-label="Etapas del programa">
             <button class="step-btn is-active" type="button" data-step="0" aria-pressed="true"><span class="num">01</span><span class="step-name">Proyecto</span></button>
             <button class="step-btn" type="button" data-step="1" aria-pressed="false"><span class="num">02</span><span class="step-name">Paquete</span></button>
@@ -263,16 +281,16 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="interfaz">
+    <section class="section section--tint slide-section" id="interfaz" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">03 · La ventana de trabajo</p>
           <h2>Conoce la interfaz</h2>
-          <p class="section-lead">Eclipse organiza todo en zonas. Pulsa los números de la recreación (o los botones de la derecha) para descubrir qué hace cada una.</p>
+          <p class="section-lead">Eclipse organiza todo en zonas. Haz scroll o pulsa los números de la recreación para descubrir qué hace cada una.</p>
         </header>
 
         <div class="interface-grid">
-          <div class="reveal">
+          <div class="s-item">
             <div class="ide-scroll">
               <div class="ide" id="ide-mock">
                 <div class="ide-titlebar">
@@ -332,10 +350,10 @@
                 </div>
               </div>
             </div>
-            <p class="ide-caption">Recreación de la interfaz de Eclipse · Pulsa los números para explorar cada zona.</p>
+            <p class="ide-caption">Recreación de la interfaz de Eclipse · Pulsa los números o baja con el ratón para recorrer cada zona.</p>
           </div>
 
-          <aside class="zone-panel reveal">
+          <aside class="zone-panel s-item">
             <p class="zone-kicker">Zonas principales</p>
             <div class="zone-list" role="group" aria-label="Zonas de la interfaz">
               <button class="zone-btn" type="button" data-zone-btn="explorer" aria-pressed="false"><span class="znum">1</span> Explorador de proyectos</button>
@@ -354,16 +372,16 @@
       </div>
     </section>
 
-    <section class="section" id="menus">
+    <section class="section slide-section" id="menus" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">04 · La barra superior</p>
           <h2>Los menús principales</h2>
           <p class="section-lead">Cada menú tiene una misión. Despliega las tarjetas para ver las acciones que más se usan en clase.</p>
         </header>
 
         <div class="menu-grid">
-          <details class="menu-card menu-file reveal">
+          <details class="menu-card menu-file s-item">
             <summary>
               <span class="menu-letter">F</span>
               <span class="menu-summary-text"><strong>File</strong><span>Crear, abrir y guardar</span></span>
@@ -374,7 +392,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-edit reveal">
+          <details class="menu-card menu-edit s-item">
             <summary>
               <span class="menu-letter">E</span>
               <span class="menu-summary-text"><strong>Edit</strong><span>Modificar el código</span></span>
@@ -385,7 +403,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-source reveal">
+          <details class="menu-card menu-source s-item">
             <summary>
               <span class="menu-letter">S</span>
               <span class="menu-summary-text"><strong>Source</strong><span>Organizar y generar código</span></span>
@@ -396,7 +414,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-project reveal">
+          <details class="menu-card menu-project s-item">
             <summary>
               <span class="menu-letter">P</span>
               <span class="menu-summary-text"><strong>Project</strong><span>Gestionar el proyecto</span></span>
@@ -407,7 +425,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-run reveal">
+          <details class="menu-card menu-run s-item">
             <summary>
               <span class="menu-letter">R</span>
               <span class="menu-summary-text"><strong>Run</strong><span>Ejecutar y depurar</span></span>
@@ -418,7 +436,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-window reveal">
+          <details class="menu-card menu-window s-item">
             <summary>
               <span class="menu-letter">W</span>
               <span class="menu-summary-text"><strong>Window</strong><span>Organizar la interfaz</span></span>
@@ -429,7 +447,7 @@
             </div>
           </details>
 
-          <details class="menu-card menu-help reveal">
+          <details class="menu-card menu-help s-item">
             <summary>
               <span class="menu-letter">H</span>
               <span class="menu-summary-text"><strong>Help</strong><span>Consultar y ampliar</span></span>
@@ -443,16 +461,16 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="reto">
+    <section class="section section--tint slide-section" id="reto" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">05 · Ponte a prueba</p>
           <h2>Reto de programación</h2>
           <p class="section-lead">Lee el código con calma y piensa qué escribiría en la consola. Parece sencillo, pero hay una trampa.</p>
         </header>
 
         <div class="challenge-grid">
-          <div class="challenge-code reveal">
+          <div class="challenge-code s-item">
             <div class="code-head">
               <span class="win-dots"><i></i><i></i><i></i></span>
               <span>Reto.java</span>
@@ -469,7 +487,7 @@
 <span class="ln" data-ln="9">}</span></code></pre>
           </div>
 
-          <div class="quiz-card reveal">
+          <div class="quiz-card s-item">
             <p class="quiz-kicker">Pregunta</p>
             <h3>¿Qué aparecerá en la consola?</h3>
             <p>Elige una opción y comprueba si has acertado.</p>
@@ -497,16 +515,16 @@
       </div>
     </section>
 
-    <section class="section" id="errores">
+    <section class="section slide-section" id="errores" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">06 · Aprender del fallo</p>
           <h2>Error y solución</h2>
           <p class="section-lead">Un error no es el final: Eclipse te dice dónde está y te propone cómo corregirlo. Prueba el cambio de estado.</p>
         </header>
 
         <div class="error-layout">
-          <div class="demo-card reveal" id="error-demo">
+          <div class="demo-card s-item" id="error-demo">
             <div class="demo-top">
               <div class="segmented" role="group" aria-label="Estado del código">
                 <button class="is-active" type="button" data-error-state="error" aria-pressed="true">Con error</button>
@@ -565,7 +583,7 @@
           </div>
 
           <div class="error-steps">
-            <article class="err-step reveal">
+            <article class="err-step s-item">
               <span class="err-num">01</span>
               <div>
                 <h3>El error</h3>
@@ -573,7 +591,7 @@
               </div>
             </article>
 
-            <article class="err-step reveal">
+            <article class="err-step s-item">
               <span class="err-num">02</span>
               <div>
                 <h3>Cómo lo detecta Eclipse</h3>
@@ -586,7 +604,7 @@
               </div>
             </article>
 
-            <article class="err-step reveal">
+            <article class="err-step s-item">
               <span class="err-num">03</span>
               <div>
                 <h3>La solución</h3>
@@ -599,46 +617,46 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="clase">
+    <section class="section section--tint slide-section" id="clase" data-theme="light">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">07 · Nuestro día a día</p>
           <h2>Eclipse en clase</h2>
           <p class="section-lead">Esto es lo que hacemos realmente con Eclipse en cada práctica, desde crear el proyecto hasta revisar el resultado.</p>
         </header>
 
         <div class="class-grid">
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">01</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Crear proyectos</h3>
             <p>Empezamos con <strong>File → New → Java Project</strong>. Elegimos el nombre y la versión de Java para dejar listo el espacio de trabajo.</p>
             <span class="class-tag">New Java Project</span>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">02</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg> Crear paquetes y clases</h3>
             <p>Organizamos el código por temas dentro de <code>src</code> y creamos clases con su método <code>main</code> para poder ejecutarlas.</p>
             <span class="class-tag">New Package · New Class</span>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">03</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Escribir programas</h3>
             <p>Usamos el editor, el coloreado de sintaxis, el autocompletado y las plantillas para escribir el código con menos errores.</p>
             <span class="class-tag">Editor · Ctrl + Espacio</span>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">04</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg> Corregir errores</h3>
             <p>Leemos el panel <strong>Problems</strong>, seguimos las marcas rojas del editor y aplicamos las correcciones rápidas cuando nos sirven.</p>
             <span class="class-tag">Problems · Quick Fix</span>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">05</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Ejecutar código</h3>
             <p>Lanzamos el programa con <strong>Run</strong> y comprobamos en la consola si el resultado es el que esperábamos.</p>
             <span class="class-tag">Run · Ctrl + F11</span>
           </article>
-          <article class="class-card reveal">
+          <article class="class-card s-item">
             <span class="class-num">06</span>
             <h3><svg class="icon" aria-hidden="true"><use href="#i-bug"/></svg> Utilizar el depurador</h3>
             <p>Colocamos puntos de interrupción, avanzamos paso a paso y observamos las variables para entender qué hace el programa.</p>
@@ -648,16 +666,16 @@
       </div>
     </section>
 
-    <section class="section valuation" id="valoracion">
+    <section class="section valuation slide-section" id="valoracion" data-theme="dark">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head s-head">
           <p class="eyebrow">08 · Nuestra opinión</p>
           <h2>Nuestra valoración</h2>
           <p class="section-lead">Después de varias prácticas, cada uno se queda con algo distinto de Eclipse.</p>
         </header>
 
         <div class="value-grid">
-          <article class="value-card reveal">
+          <article class="value-card s-item">
             <div class="value-head">
               <span class="avatar">FJ</span>
               <div><h3>Francisco Jesús García Ocaña</h3><span>Mi herramienta favorita: el depurador</span></div>
@@ -666,7 +684,7 @@
             <div class="value-tags"><span class="value-tag">Depurador</span><span class="value-tag">Breakpoints</span><span class="value-tag">Variables</span></div>
           </article>
 
-          <article class="value-card reveal">
+          <article class="value-card s-item">
             <div class="value-head">
               <span class="avatar avatar--cyan">DA</span>
               <div><h3>Daniel Arroyo Camarena</h3><span>La ventaja: todo en un mismo sitio</span></div>
@@ -706,6 +724,10 @@
     </div>
   </footer>
 
+  <!-- Three.js + GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* =========================================================
    Eclipse: del código al programa
-   Interacciones de la página
+   Interacciones + Presentación ScrollTrigger + Fondo Three.js
    ========================================================= */
 
 (function () {
@@ -43,7 +43,7 @@
     if (!nav.contains(event.target)) setNav(false);
   });
 
-  /* ---------- Progreso de lectura y enlace activo ---------- */
+  /* ---------- Progreso de lectura global ---------- */
 
   const progressBar = document.querySelector(".scroll-progress");
 
@@ -58,55 +58,6 @@
   window.addEventListener("scroll", updateProgress, { passive: true });
   window.addEventListener("resize", updateProgress);
   updateProgress();
-
-  if ("IntersectionObserver" in window) {
-    const sectionLinks = new Map();
-    navLinks.forEach(function (link) {
-      const target = document.querySelector(link.getAttribute("href"));
-      if (target) sectionLinks.set(target, link);
-    });
-
-    const navObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach(function (link) {
-            link.classList.toggle("is-active", sectionLinks.get(entry.target) === link);
-          });
-        });
-      },
-      { rootMargin: "-42% 0px -52% 0px", threshold: 0 }
-    );
-
-    sectionLinks.forEach(function (link, section) {
-      navObserver.observe(section);
-    });
-  }
-
-  /* ---------- Animaciones al entrar en pantalla ---------- */
-
-  const revealElements = Array.from(document.querySelectorAll(".reveal"));
-
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -45px 0px" }
-    );
-
-    revealElements.forEach(function (element) {
-      revealObserver.observe(element);
-    });
-  } else {
-    revealElements.forEach(function (element) {
-      element.classList.add("is-visible");
-    });
-  }
 
   /* ---------- El viaje de un programa ---------- */
 
@@ -189,7 +140,9 @@
 
   function showJourneyStep(index) {
     if (!stepButtons.length || !jdTitle) return;
-    currentStep = Math.max(0, Math.min(journeySteps.length - 1, index));
+    const clamped = Math.max(0, Math.min(journeySteps.length - 1, index));
+    if (clamped === currentStep && jdTitle.textContent === journeySteps[clamped].title) return;
+    currentStep = clamped;
     const step = journeySteps[currentStep];
 
     stepButtons.forEach(function (button, buttonIndex) {
@@ -258,16 +211,19 @@
     }
   };
 
+  const zoneOrder = ["explorer", "editor", "console", "toolbar", "problems"];
   const zoneButtons = Array.from(document.querySelectorAll(".zone-btn"));
   const zonePins = Array.from(document.querySelectorAll(".pin[data-zone-btn]"));
   const zoneRegions = Array.from(document.querySelectorAll(".ide [data-zone]"));
   const zoneTitle = document.getElementById("zone-title");
   const zoneText = document.getElementById("zone-text");
   const zoneTip = document.getElementById("zone-tip");
+  let activeZoneKey = "";
 
   function activateZone(zoneKey) {
     const zone = zones[zoneKey];
-    if (!zone) return;
+    if (!zone || zoneKey === activeZoneKey) return;
+    activeZoneKey = zoneKey;
 
     zoneRegions.forEach(function (region) {
       region.classList.toggle("is-active", region.dataset.zone === zoneKey);
@@ -291,6 +247,40 @@
   });
 
   activateZone("editor");
+
+  /* ---------- Autoajuste de diapositivas al alto visible ---------- */
+
+  const slides = Array.from(document.querySelectorAll(".slide-section"));
+
+  function fitAllSlides() {
+    const isDesktop = window.innerWidth >= 961;
+    const headerHeight = 68;
+    const verticalBreathing = 34;
+    const availableHeight = window.innerHeight - headerHeight - verticalBreathing;
+
+    slides.forEach(function (slide) {
+      const container = slide.querySelector(":scope > .container");
+      if (!container) return;
+
+      if (!isDesktop) {
+        container.style.transform = "";
+        container.style.transformOrigin = "";
+        return;
+      }
+
+      container.style.transform = "none";
+      const naturalHeight = container.offsetHeight;
+
+      if (naturalHeight > availableHeight && availableHeight > 280) {
+        const scale = Math.max(0.7, availableHeight / naturalHeight);
+        container.style.transformOrigin = "center center";
+        container.style.transform = "scale(" + scale.toFixed(4) + ")";
+      } else {
+        container.style.transform = "";
+        container.style.transformOrigin = "";
+      }
+    });
+  }
 
   /* ---------- Reto de programación ---------- */
 
@@ -321,6 +311,8 @@
           ? "<strong>¡Exacto!</strong> Los números se suman y el texto entre comillas se imprime tal cual."
           : "<strong>Casi.</strong> Fíjate en las comillas: cambian por completo lo que se imprime. La correcta está marcada en verde.";
       }
+
+      fitAllSlides();
     });
   });
 
@@ -330,6 +322,7 @@
       const open = quizAnswer.classList.toggle("show");
       quizReveal.setAttribute("aria-expanded", String(open));
       quizReveal.textContent = open ? "Ocultar respuesta" : "Mostrar respuesta";
+      fitAllSlides();
     });
   }
 
@@ -349,8 +342,15 @@
         quizReveal.setAttribute("aria-expanded", "false");
         quizReveal.textContent = "Mostrar respuesta";
       }
+      fitAllSlides();
     });
   }
+
+  /* ---------- Recalcular alto al desplegar menús ---------- */
+
+  document.querySelectorAll(".menu-card").forEach(function (card) {
+    card.addEventListener("toggle", fitAllSlides);
+  });
 
   /* ---------- Error y solución ---------- */
 
@@ -384,6 +384,8 @@
           ? 'Corrección aplicada <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>'
           : 'Aplicar corrección <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';
     }
+
+    fitAllSlides();
   }
 
   errorStateButtons.forEach(function (button) {
@@ -399,4 +401,525 @@
   }
 
   setErrorState("error");
+
+  /* =========================================================
+     FONDO INTERACTIVO CON THREE.JS (ECLIPSE ORBITAL SOBRIO)
+     ========================================================= */
+
+  const threeState = {
+    posX: 2.35,
+    posY: 0,
+    posZ: -0.4,
+    rotY: 0,
+    rotX: 0,
+    scale: 1,
+    wireOpacity: 0.16,
+    particleOpacity: 0.28
+  };
+
+  if (typeof window.THREE !== "undefined") {
+    const canvas = document.getElementById("three-bg");
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    camera.position.z = 7.5;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: true
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.PointLight(0x6366f1, 1.5, 25);
+    keyLight.position.set(4, 3, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0xcbd5e1, 1.1, 25);
+    rimLight.position.set(-4.5, -2.5, 4);
+    scene.add(rimLight);
+
+    const eclipseGroup = new THREE.Group();
+    scene.add(eclipseGroup);
+
+    const coreGeo = new THREE.IcosahedronGeometry(1.5, 2);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x0b0e17,
+      roughness: 0.52,
+      metalness: 0.65,
+      flatShading: true
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    eclipseGroup.add(coreMesh);
+
+    const wireGeo = new THREE.IcosahedronGeometry(1.56, 1);
+    const edgesGeo = new THREE.EdgesGeometry(wireGeo);
+    const wireMat = new THREE.LineBasicMaterial({
+      color: 0x6366f1,
+      transparent: true,
+      opacity: threeState.wireOpacity
+    });
+    const wireMesh = new THREE.LineSegments(edgesGeo, wireMat);
+    eclipseGroup.add(wireMesh);
+
+    const haloGeo = new THREE.TorusGeometry(2.12, 0.011, 16, 120);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0xcbd5e1,
+      transparent: true,
+      opacity: 0.24
+    });
+    const haloRing = new THREE.Mesh(haloGeo, haloMat);
+    haloRing.rotation.x = Math.PI * 0.34;
+    haloRing.rotation.y = -Math.PI * 0.16;
+    eclipseGroup.add(haloRing);
+
+    const outerRingGeo = new THREE.TorusGeometry(2.6, 0.007, 16, 120);
+    const outerRingMat = new THREE.MeshBasicMaterial({
+      color: 0x6366f1,
+      transparent: true,
+      opacity: 0.18
+    });
+    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    outerRing.rotation.x = -Math.PI * 0.28;
+    outerRing.rotation.y = Math.PI * 0.22;
+    eclipseGroup.add(outerRing);
+
+    const particlesCount = 180;
+    const positions = new Float32Array(particlesCount * 3);
+    for (let i = 0; i < particlesCount * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 19;
+      positions[i + 1] = (Math.random() - 0.5) * 13;
+      positions[i + 2] = (Math.random() - 0.5) * 10 - 2;
+    }
+    const particlesGeo = new THREE.BufferGeometry();
+    particlesGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particlesMat = new THREE.PointsMaterial({
+      color: 0xcbd5e1,
+      size: 0.026,
+      transparent: true,
+      opacity: threeState.particleOpacity
+    });
+    const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+    scene.add(particlesMesh);
+
+    const mouse = { x: 0, y: 0 };
+    const targetMouse = { x: 0, y: 0 };
+
+    window.addEventListener("mousemove", function (e) {
+      targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    window.addEventListener("resize", function () {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+
+    const clock = new THREE.Clock();
+
+    function renderThree() {
+      requestAnimationFrame(renderThree);
+      const elapsed = clock.getElapsedTime();
+
+      mouse.x += (targetMouse.x - mouse.x) * 0.05;
+      mouse.y += (targetMouse.y - mouse.y) * 0.05;
+
+      eclipseGroup.position.x += (threeState.posX - eclipseGroup.position.x) * 0.07;
+      eclipseGroup.position.y += (threeState.posY - eclipseGroup.position.y) * 0.07;
+      eclipseGroup.position.z += (threeState.posZ - eclipseGroup.position.z) * 0.07;
+      eclipseGroup.scale.setScalar(threeState.scale);
+
+      eclipseGroup.rotation.y = elapsed * 0.12 + threeState.rotY + mouse.x * 0.35;
+      eclipseGroup.rotation.x = Math.sin(elapsed * 0.25) * 0.06 + threeState.rotX - mouse.y * 0.28;
+
+      haloRing.rotation.z = elapsed * 0.16;
+      outerRing.rotation.z = -elapsed * 0.11;
+
+      wireMat.opacity = threeState.wireOpacity;
+      particlesMat.opacity = threeState.particleOpacity;
+
+      particlesMesh.rotation.y = elapsed * 0.02 + mouse.x * 0.06;
+      particlesMesh.rotation.x = -mouse.y * 0.05;
+
+      renderer.render(scene, camera);
+    }
+
+    renderThree();
+  }
+
+  /* =========================================================
+     PRESENTACIÓN INTERACTIVA CON GSAP + SCROLLTRIGGER
+     ========================================================= */
+
+  const hudPills = Array.from(document.querySelectorAll(".hud-pill"));
+  const hudFills = Array.from(document.querySelectorAll(".hud-pill-fill"));
+  const hudCurrent = document.getElementById("hud-current");
+
+  function updateSlideHUD(slideIndex, progress) {
+    if (hudCurrent) {
+      hudCurrent.textContent = String(slideIndex + 1).padStart(2, "0");
+    }
+
+    hudPills.forEach(function (pill, i) {
+      pill.classList.toggle("is-active", i === slideIndex);
+      if (!hudFills[i]) return;
+      if (i < slideIndex) {
+        hudFills[i].style.height = "100%";
+      } else if (i === slideIndex) {
+        hudFills[i].style.height = Math.round(progress * 100) + "%";
+      } else {
+        hudFills[i].style.height = "0%";
+      }
+    });
+
+    navLinks.forEach(function (link, i) {
+      link.classList.toggle("is-active", i === slideIndex);
+    });
+  }
+
+  fitAllSlides();
+  window.addEventListener("load", fitAllSlides);
+  window.addEventListener("resize", function () {
+    fitAllSlides();
+    if (typeof window.ScrollTrigger !== "undefined") {
+      ScrollTrigger.refresh();
+    }
+  });
+
+  if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 961px)", function () {
+      fitAllSlides();
+
+      // 0. INICIO (#inicio)
+      gsap.set("#inicio .hero-step", { opacity: 0, y: 20 });
+
+      const tlInicio = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#inicio",
+          start: "top top",
+          end: "+=1400",
+          pin: true,
+          scrub: 0.8,
+          onUpdate: function (self) {
+            updateSlideHUD(0, self.progress);
+          }
+        }
+      });
+
+      tlInicio
+        .to("#inicio .hero-step", {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.35,
+          ease: "power2.out"
+        }, 0)
+        .to(threeState, {
+          rotY: 0.8,
+          duration: 1.4
+        }, 0)
+        .to({}, { duration: 0.35 });
+
+      // 1. QUÉ ES (#que-es)
+      gsap.set("#que-es .s-head", { opacity: 0, y: 22 });
+      gsap.set("#que-es .s-item", { opacity: 0, y: 24 });
+
+      const tlQueEs = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#que-es",
+          start: "top top",
+          end: "+=2300",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: -2.4, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: -2.4, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onLeaveBack: function () {
+            gsap.to(threeState, { posX: 2.35, posZ: -0.4, wireOpacity: 0.16, particleOpacity: 0.28, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(1, self.progress);
+          }
+        }
+      });
+
+      tlQueEs
+        .to("#que-es .s-head", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" })
+        .to("#que-es .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.55,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 1.6, duration: 2 }, 0)
+        .to({}, { duration: 0.45 });
+
+      // 2. RECORRIDO (#recorrido)
+      gsap.set("#recorrido .s-head", { opacity: 0, y: 22 });
+      gsap.set("#recorrido .s-item", { opacity: 0, y: 24 });
+
+      const tlRecorrido = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#recorrido",
+          start: "top top",
+          end: "+=2800",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 2.4, posZ: -0.8, wireOpacity: 0.18, particleOpacity: 0.28, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 2.4, posZ: -0.8, wireOpacity: 0.18, particleOpacity: 0.28, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(2, self.progress);
+            if (self.progress >= 0.18) {
+              const stepProgress = Math.min(1, (self.progress - 0.18) / 0.72);
+              const targetStep = Math.min(5, Math.floor(stepProgress * 6));
+              showJourneyStep(targetStep);
+            }
+          }
+        }
+      });
+
+      tlRecorrido
+        .to("#recorrido .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#recorrido .s-item", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" })
+        .to(threeState, { rotY: 2.7, rotX: 0.2, duration: 2.6 }, 0)
+        .to({}, { duration: 1.8 });
+
+      // 3. INTERFAZ (#interfaz)
+      gsap.set("#interfaz .s-head", { opacity: 0, y: 22 });
+      gsap.set("#interfaz .s-item", { opacity: 0, y: 24 });
+
+      const tlInterfaz = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#interfaz",
+          start: "top top",
+          end: "+=2600",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 0, posZ: -2.2, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 0, posZ: -2.2, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(3, self.progress);
+            if (self.progress >= 0.22) {
+              const zProg = Math.min(1, (self.progress - 0.22) / 0.68);
+              const zIdx = Math.min(zoneOrder.length - 1, Math.floor(zProg * zoneOrder.length));
+              activateZone(zoneOrder[zIdx]);
+            }
+          }
+        }
+      });
+
+      tlInterfaz
+        .to("#interfaz .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#interfaz .s-item", { opacity: 1, y: 0, duration: 0.65, stagger: 0.35, ease: "power2.out" })
+        .to(threeState, { rotY: 3.4, duration: 2.4 }, 0)
+        .to({}, { duration: 1.5 });
+
+      // 4. MENÚS (#menus)
+      gsap.set("#menus .s-head", { opacity: 0, y: 22 });
+      gsap.set("#menus .s-item", { opacity: 0, y: 20 });
+
+      const tlMenus = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#menus",
+          start: "top top",
+          end: "+=2200",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 2.5, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 2.5, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(4, self.progress);
+          }
+        }
+      });
+
+      tlMenus
+        .to("#menus .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#menus .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.25,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 4.1, duration: 2.2 }, 0)
+        .to({}, { duration: 0.45 });
+
+      // 5. RETO (#reto)
+      gsap.set("#reto .s-head", { opacity: 0, y: 22 });
+      gsap.set("#reto .s-item", { opacity: 0, y: 24 });
+
+      const tlReto = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#reto",
+          start: "top top",
+          end: "+=1900",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: -2.4, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: -2.4, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(5, self.progress);
+          }
+        }
+      });
+
+      tlReto
+        .to("#reto .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#reto .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.55,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 4.8, duration: 1.9 }, 0)
+        .to({}, { duration: 0.45 });
+
+      // 6. ERRORES (#errores)
+      gsap.set("#errores .s-head", { opacity: 0, y: 22 });
+      gsap.set("#errores .s-item", { opacity: 0, y: 22 });
+
+      const tlErrores = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#errores",
+          start: "top top",
+          end: "+=2300",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 2.3, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 2.3, posZ: -1.8, wireOpacity: 0.08, particleOpacity: 0.14, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(6, self.progress);
+          }
+        }
+      });
+
+      tlErrores
+        .to("#errores .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#errores .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.45,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 5.5, duration: 2.2 }, 0)
+        .to({}, { duration: 0.45 });
+
+      // 7. EN CLASE (#clase)
+      gsap.set("#clase .s-head", { opacity: 0, y: 22 });
+      gsap.set("#clase .s-item", { opacity: 0, y: 22 });
+
+      const tlClase = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#clase",
+          start: "top top",
+          end: "+=2300",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 0, posZ: -2.0, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 0, posZ: -2.0, wireOpacity: 0.08, particleOpacity: 0.12, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(7, self.progress);
+          }
+        }
+      });
+
+      tlClase
+        .to("#clase .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#clase .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.32,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 6.2, duration: 2.2 }, 0)
+        .to({}, { duration: 0.45 });
+
+      // 8. VALORACIÓN (#valoracion)
+      gsap.set("#valoracion .s-head", { opacity: 0, y: 22 });
+      gsap.set("#valoracion .s-item", { opacity: 0, y: 24 });
+
+      const tlValoracion = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#valoracion",
+          start: "top top",
+          end: "+=2000",
+          pin: true,
+          scrub: 0.85,
+          onEnter: function () {
+            gsap.to(threeState, { posX: 0, posZ: -0.6, wireOpacity: 0.18, particleOpacity: 0.3, duration: 0.8 });
+          },
+          onEnterBack: function () {
+            gsap.to(threeState, { posX: 0, posZ: -0.6, wireOpacity: 0.18, particleOpacity: 0.3, duration: 0.8 });
+          },
+          onUpdate: function (self) {
+            updateSlideHUD(8, self.progress);
+          }
+        }
+      });
+
+      tlValoracion
+        .to("#valoracion .s-head", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" })
+        .to("#valoracion .s-item", {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.65,
+          ease: "power2.out"
+        })
+        .to(threeState, { rotY: 7.0, duration: 2 }, 0)
+        .to({}, { duration: 0.5 });
+    });
+
+    mm.add("(max-width: 960px)", function () {
+      fitAllSlides();
+      gsap.set(".hero-step, .s-head, .s-item", { clearProps: "all" });
+    });
+  }
 })();
