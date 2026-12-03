@@ -545,49 +545,47 @@
         <header class="section-head s-head">
           <p class="eyebrow">06 · Ponte a prueba</p>
           <h2>Reto de programación</h2>
-          <p class="section-lead">Lee el código con calma y piensa qué escribiría en la consola. Parece sencillo, pero hay una trampa.</p>
+          <p class="section-lead">Sube de dificultad del nivel 1 al 3. Lee cada fragmento con calma y predice qué mostrará la consola.</p>
         </header>
+
+        <div class="challenge-tabs s-item" role="group" aria-label="Seleccionar nivel de reto">
+          <button class="challenge-tab is-active" type="button" data-challenge="0" aria-pressed="true">
+            <span class="ct-lvl">Nivel 1 · Básico</span>
+            <strong>Reto 1: Comillas y suma</strong>
+          </button>
+          <button class="challenge-tab" type="button" data-challenge="1" aria-pressed="false">
+            <span class="ct-lvl">Nivel 2 · Intermedio</span>
+            <strong>Reto 2: Orden izquierda-derecha</strong>
+          </button>
+          <button class="challenge-tab" type="button" data-challenge="2" aria-pressed="false">
+            <span class="ct-lvl">Nivel 3 · Avanzado</span>
+            <strong>Reto 3: Incrementos y tipos</strong>
+          </button>
+        </div>
 
         <div class="challenge-grid">
           <div class="challenge-code s-item">
             <div class="code-head">
               <span class="win-dots"><i></i><i></i><i></i></span>
-              <span>Reto.java</span>
-              <span class="code-lang">Java</span>
+              <span id="challenge-file">Reto1.java</span>
+              <span class="code-lang" id="challenge-badge">Nivel 1 · Básico</span>
             </div>
-            <pre class="code-body"><code><span class="ln" data-ln="1"><span class="tok-kw">public class</span> <span class="tok-type">Reto</span> {</span>
-<span class="ln" data-ln="2">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span>
-<span class="ln" data-ln="3">        <span class="tok-type">int</span> a = <span class="tok-num">7</span>;</span>
-<span class="ln" data-ln="4">        <span class="tok-type">int</span> b = <span class="tok-num">3</span>;</span>
-<span class="ln" data-ln="5">&nbsp;</span>
-<span class="ln" data-ln="6">        System.out.<span class="tok-fn">println</span>(a + b);</span>
-<span class="ln" data-ln="7">        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a + b"</span>);</span>
-<span class="ln" data-ln="8">    }</span>
-<span class="ln" data-ln="9">}</span></code></pre>
+            <pre class="code-body"><code id="challenge-code-lines"></code></pre>
           </div>
 
           <div class="quiz-card s-item">
-            <p class="quiz-kicker">Pregunta</p>
+            <p class="quiz-kicker" id="quiz-kicker">Pregunta · Reto 1 de 3</p>
             <h3>¿Qué aparecerá en la consola?</h3>
-            <p>Elige una opción y comprueba si has acertado.</p>
-            <div class="quiz-options" id="quiz-options">
-              <button class="quiz-option" type="button" data-correct="true"><span class="letter">A</span><span><code>10</code> y <code>a + b</code></span></button>
-              <button class="quiz-option" type="button" data-correct="false"><span class="letter">B</span><span><code>73</code> y <code>a + b</code></span></button>
-              <button class="quiz-option" type="button" data-correct="false"><span class="letter">C</span><span><code>10</code> y <code>10</code></span></button>
-              <button class="quiz-option" type="button" data-correct="false"><span class="letter">D</span><span>Un error de compilación</span></button>
-            </div>
+            <p id="quiz-prompt">Elige una opción y comprueba si has acertado.</p>
+            <div class="quiz-options" id="quiz-options"></div>
             <div class="quiz-feedback" id="quiz-feedback" role="status"></div>
             <div class="quiz-actions">
               <button class="btn btn-primary btn-sm" type="button" id="quiz-reveal" aria-expanded="false">Mostrar respuesta</button>
               <button class="btn btn-outline btn-sm" type="button" id="quiz-reset"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg> Reiniciar</button>
             </div>
             <div class="quiz-answer" id="quiz-answer">
-              <p><strong>La respuesta correcta es la A.</strong> Sin comillas, Java suma los números: 7 + 3 = 10. Con comillas, el texto se imprime literalmente.</p>
-              <div class="answer-console">
-                <p><span class="prompt">›</span> 10</p>
-                <p><span class="prompt">›</span> a + b</p>
-                <p class="meta">Terminated · exit code 0</p>
-              </div>
+              <p id="quiz-explanation"></p>
+              <div class="answer-console" id="quiz-console"></div>
             </div>
           </div>
         </div>

@@ -411,37 +411,209 @@
     });
   }
 
-  /* ---------- Reto de programación ---------- */
+  /* ---------- Reto de programación (Dificultad progresiva) ---------- */
 
-  const quizOptions = Array.from(document.querySelectorAll(".quiz-option"));
+  const challenges = [
+    {
+      file: "Reto1.java",
+      badge: "Nivel 1 · Básico",
+      kicker: "Pregunta · Reto 1 de 3",
+      prompt: "Parece sencillo, pero las comillas cambian el significado. ¿Qué sale en consola?",
+      lines: [
+        '<span class="tok-kw">public class</span> <span class="tok-type">Reto1</span> {',
+        '    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {',
+        '        <span class="tok-type">int</span> a = <span class="tok-num">7</span>;',
+        '        <span class="tok-type">int</span> b = <span class="tok-num">3</span>;',
+        '&nbsp;',
+        '        System.out.<span class="tok-fn">println</span>(a + b);',
+        '        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"a + b"</span>);',
+        '    }',
+        '}'
+      ],
+      options: [
+        { letter: "A", html: "<code>10</code> y <code>a + b</code>", correct: true },
+        { letter: "B", html: "<code>73</code> y <code>a + b</code>", correct: false },
+        { letter: "C", html: "<code>10</code> y <code>10</code>", correct: false },
+        { letter: "D", html: "Un error de compilación", correct: false }
+      ],
+      okFeedback: "<strong>¡Exacto!</strong> Sin comillas, Java suma los números; con comillas, imprime el texto literal.",
+      badFeedback: "<strong>Casi.</strong> Fíjate en las comillas: <code>a + b</code> suma variables, mientras que <code>\"a + b\"</code> es un texto fijo.",
+      explanation: "<strong>La respuesta correcta es la A.</strong> Sin comillas, Java suma los números: 7 + 3 = 10. Con comillas, el texto se imprime literalmente.",
+      consoleLines: ["10", "a + b"]
+    },
+    {
+      file: "Reto2.java",
+      badge: "Nivel 2 · Intermedio",
+      kicker: "Pregunta · Reto 2 de 3",
+      prompt: "En Java, el operador + suma números o concatena texto según lo que encuentre de izquierda a derecha.",
+      lines: [
+        '<span class="tok-kw">public class</span> <span class="tok-type">Reto2</span> {',
+        '    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {',
+        '        <span class="tok-type">int</span> x = <span class="tok-num">4</span>;',
+        '        <span class="tok-type">int</span> y = <span class="tok-num">6</span>;',
+        '&nbsp;',
+        '        System.out.<span class="tok-fn">println</span>(x + y + <span class="tok-str">" puntos"</span>);',
+        '        System.out.<span class="tok-fn">println</span>(<span class="tok-str">"Total: "</span> + x + y);',
+        '    }',
+        '}'
+      ],
+      options: [
+        { letter: "A", html: "<code>10 puntos</code> y <code>Total: 10</code>", correct: false },
+        { letter: "B", html: "<code>10 puntos</code> y <code>Total: 46</code>", correct: true },
+        { letter: "C", html: "<code>46 puntos</code> y <code>Total: 46</code>", correct: false },
+        { letter: "D", html: "<code>46 puntos</code> y <code>Total: 10</code>", correct: false }
+      ],
+      okFeedback: "<strong>¡Muy bien!</strong> Primero suma 4 + 6 = 10; luego, al encontrar un <code>String</code>, concatena 4 y 6 como texto.",
+      badFeedback: "<strong>Ojo al orden izquierda-derecha.</strong> Una vez que aparece un <code>String</code> en la concatenación, el resto de <code>+</code> unen texto.",
+      explanation: "<strong>La respuesta correcta es la B.</strong> En la primera línea se suman 4 + 6 = 10 antes de unir <code>\" puntos\"</code>. En la segunda, <code>\"Total: \"</code> convierte la expresión en texto y concatena <code>4</code> y <code>6</code> (<code>Total: 46</code>).",
+      consoleLines: ["10 puntos", "Total: 46"]
+    },
+    {
+      file: "Reto3.java",
+      badge: "Nivel 3 · Avanzado",
+      kicker: "Pregunta · Reto 3 de 3",
+      prompt: "Combina post-incremento (<code>n++</code>) con división entera entre dos variables <code>int</code>.",
+      lines: [
+        '<span class="tok-kw">public class</span> <span class="tok-type">Reto3</span> {',
+        '    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {',
+        '        <span class="tok-type">int</span> n = <span class="tok-num">5</span>;',
+        '        <span class="tok-type">int</span> r = n++;',
+        '        <span class="tok-type">double</span> mitad = r / <span class="tok-num">2</span>;',
+        '&nbsp;',
+        '        System.out.<span class="tok-fn">println</span>(r + <span class="tok-str">" | "</span> + n);',
+        '        System.out.<span class="tok-fn">println</span>(mitad);',
+        '    }',
+        '}'
+      ],
+      options: [
+        { letter: "A", html: "<code>5 | 6</code> y <code>2.5</code>", correct: false },
+        { letter: "B", html: "<code>6 | 6</code> y <code>3.0</code>", correct: false },
+        { letter: "C", html: "<code>5 | 6</code> y <code>2.0</code>", correct: true },
+        { letter: "D", html: "<code>5 | 5</code> y <code>2.5</code>", correct: false }
+      ],
+      okFeedback: "<strong>¡Crack!</strong> <code>n++</code> asigna 5 a <code>r</code> y luego sube <code>n</code> a 6; además <code>5 / 2</code> es división entera (2) antes de pasar a <code>double</code> (2.0).",
+      badFeedback: "<strong>Doble trampa:</strong> <code>n++</code> incrementa después de asignar, y dividir dos <code>int</code> (<code>r / 2</code>) trunca decimales antes de guardar en <code>double</code>.",
+      explanation: "<strong>La respuesta correcta es la C.</strong> <code>r</code> recibe <code>5</code> y <code>n</code> pasa a valer <code>6</code>. Después, <code>r / 2</code> divide dos enteros (<code>5 / 2 = 2</code>) y al asignarlo a <code>double</code> resulta <code>2.0</code>.",
+      consoleLines: ["5 | 6", "2.0"]
+    }
+  ];
+
+  const challengeTabs = Array.from(document.querySelectorAll(".challenge-tab"));
+  const challengeFile = document.getElementById("challenge-file");
+  const challengeBadge = document.getElementById("challenge-badge");
+  const challengeCodeLines = document.getElementById("challenge-code-lines");
+  const quizKicker = document.getElementById("quiz-kicker");
+  const quizPrompt = document.getElementById("quiz-prompt");
+  const quizOptionsContainer = document.getElementById("quiz-options");
   const quizFeedback = document.getElementById("quiz-feedback");
   const quizReveal = document.getElementById("quiz-reveal");
   const quizAnswer = document.getElementById("quiz-answer");
+  const quizExplanation = document.getElementById("quiz-explanation");
+  const quizConsole = document.getElementById("quiz-console");
   const quizReset = document.getElementById("quiz-reset");
+
+  let activeChallengeIdx = 0;
   let quizAnswered = false;
 
-  quizOptions.forEach(function (option) {
-    option.addEventListener("click", function () {
-      if (quizAnswered) return;
-      quizAnswered = true;
+  function renderChallenge(index) {
+    const clamped = Math.max(0, Math.min(challenges.length - 1, index));
+    activeChallengeIdx = clamped;
+    quizAnswered = false;
 
-      const isCorrect = option.dataset.correct === "true";
+    const item = challenges[activeChallengeIdx];
 
-      quizOptions.forEach(function (item) {
-        item.disabled = true;
-        if (item.dataset.correct === "true") item.classList.add("is-correct");
+    challengeTabs.forEach(function (tab, idx) {
+      const selected = idx === activeChallengeIdx;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-pressed", String(selected));
+    });
+
+    if (challengeFile) challengeFile.textContent = item.file;
+    if (challengeBadge) challengeBadge.textContent = item.badge;
+    if (quizKicker) quizKicker.textContent = item.kicker;
+    if (quizPrompt) quizPrompt.innerHTML = item.prompt;
+
+    if (challengeCodeLines) {
+      challengeCodeLines.innerHTML = item.lines
+        .map(function (lineHtml, i) {
+          return '<span class="ln" data-ln="' + (i + 1) + '">' + lineHtml + "</span>";
+        })
+        .join("");
+    }
+
+    if (quizOptionsContainer) {
+      quizOptionsContainer.innerHTML = item.options
+        .map(function (opt) {
+          return (
+            '<button class="quiz-option" type="button" data-correct="' +
+            String(opt.correct) +
+            '"><span class="letter">' +
+            opt.letter +
+            "</span><span>" +
+            opt.html +
+            "</span></button>"
+          );
+        })
+        .join("");
+
+      Array.from(quizOptionsContainer.querySelectorAll(".quiz-option")).forEach(function (option) {
+        option.addEventListener("click", function () {
+          if (quizAnswered) return;
+          quizAnswered = true;
+
+          const isCorrect = option.dataset.correct === "true";
+          const allOpts = Array.from(quizOptionsContainer.querySelectorAll(".quiz-option"));
+
+          allOpts.forEach(function (btn) {
+            btn.disabled = true;
+            if (btn.dataset.correct === "true") btn.classList.add("is-correct");
+          });
+
+          if (!isCorrect) option.classList.add("is-wrong");
+
+          if (quizFeedback) {
+            quizFeedback.classList.add("show", isCorrect ? "ok" : "bad");
+            quizFeedback.innerHTML = isCorrect ? item.okFeedback : item.badFeedback;
+          }
+
+          fitAllSlides();
+        });
       });
+    }
 
-      if (!isCorrect) option.classList.add("is-wrong");
+    if (quizFeedback) {
+      quizFeedback.classList.remove("show", "ok", "bad");
+      quizFeedback.innerHTML = "";
+    }
 
-      if (quizFeedback) {
-        quizFeedback.classList.add("show", isCorrect ? "ok" : "bad");
-        quizFeedback.innerHTML = isCorrect
-          ? "<strong>¡Exacto!</strong> Los números se suman y el texto entre comillas se imprime tal cual."
-          : "<strong>Casi.</strong> Fíjate en las comillas: cambian por completo lo que se imprime. La correcta está marcada en verde.";
-      }
+    if (quizAnswer) {
+      quizAnswer.classList.remove("show");
+    }
 
-      fitAllSlides();
+    if (quizExplanation) {
+      quizExplanation.innerHTML = item.explanation;
+    }
+
+    if (quizConsole) {
+      const outHtml = item.consoleLines
+        .map(function (line) {
+          return '<p><span class="prompt">›</span> ' + line + "</p>";
+        })
+        .join("");
+      quizConsole.innerHTML = outHtml + '<p class="meta">Terminated · exit code 0</p>';
+    }
+
+    if (quizReveal) {
+      quizReveal.setAttribute("aria-expanded", "false");
+      quizReveal.textContent = "Mostrar respuesta";
+    }
+
+    fitAllSlides();
+  }
+
+  challengeTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      renderChallenge(Number(tab.dataset.challenge));
     });
   });
 
@@ -457,23 +629,11 @@
 
   if (quizReset) {
     quizReset.addEventListener("click", function () {
-      quizAnswered = false;
-      quizOptions.forEach(function (option) {
-        option.disabled = false;
-        option.classList.remove("is-correct", "is-wrong");
-      });
-      if (quizFeedback) {
-        quizFeedback.classList.remove("show", "ok", "bad");
-        quizFeedback.textContent = "";
-      }
-      if (quizAnswer) quizAnswer.classList.remove("show");
-      if (quizReveal) {
-        quizReveal.setAttribute("aria-expanded", "false");
-        quizReveal.textContent = "Mostrar respuesta";
-      }
-      fitAllSlides();
+      renderChallenge(activeChallengeIdx);
     });
   }
+
+  renderChallenge(0);
 
   /* ---------- Recalcular alto al desplegar menús ---------- */
 
